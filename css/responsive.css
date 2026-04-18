@@ -1,0 +1,18 @@
+/* ── Mobile Breakpoints ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem;
+  }
+  .hamburger { display: block; }
+  .card-grid { grid-template-columns: 1fr; }
+  .axis-grid { grid-template-columns: repeat(2, 1fr); }
+}
