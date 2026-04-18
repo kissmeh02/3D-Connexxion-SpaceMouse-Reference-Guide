@@ -1,47 +1,74 @@
 /* ── 6DoF Axis Cards ── */
-.axis-grid {
+.dof-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.axis-card {
-  background: var(--surface);
+.dof-card {
+  background: var(--s1);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem;
-  text-align: center;
-  transition: border-color 0.15s;
+  border-radius: var(--r);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
 }
 
-.axis-card:hover { border-color: var(--accent); }
-
-.axis-card .axis-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 0.35rem;
+.dof-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
 }
 
-.axis-card .axis-name {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
+.dof-card.x::before { background: var(--or); }
+.dof-card.y::before { background: var(--gr); }
+.dof-card.z::before { background: var(--c); }
+.dof-card.rx::before { background: #e879f9; }
+.dof-card.ry::before { background: var(--ye); }
+.dof-card.rz::before { background: var(--pu); }
+
+.dof-label {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 6px;
 }
 
-.axis-card .axis-desc {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.dof-card.x .dof-label { color: var(--or); }
+.dof-card.y .dof-label { color: var(--gr); }
+.dof-card.z .dof-label { color: var(--c); }
+.dof-card.rx .dof-label { color: #e879f9; }
+.dof-card.ry .dof-label { color: var(--ye); }
+.dof-card.rz .dof-label { color: var(--pu); }
+
+.dof-action {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tx);
+  margin-bottom: 4px;
 }
 
-.axis-type-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-  margin-top: 0.5rem;
+.dof-motion {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  display: inline-block;
+  border-radius: 3px;
+  margin-top: 6px;
+  color: var(--tx2);
+}
+
+.dof-desc {
+  font-size: 12px;
+  color: var(--tx2);
+  line-height: 1.5;
+  margin-top: 6px;
 }

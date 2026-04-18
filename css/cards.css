@@ -1,101 +1,74 @@
-/* ── Card Grid ── */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1rem;
-}
-
-.card {
-  background: var(--surface);
+/* ── Setup Cards ── */
+.setup-card {
+  background: var(--s1);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  border-radius: var(--r);
+  overflow: hidden;
 }
 
-.card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 4px 24px var(--accent-glow);
-}
-
-.card h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+.setup-card-header {
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.card h3 .model-badge {
-  font-size: 0.65rem;
-  font-weight: 600;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  background: var(--accent-glow);
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.card p, .card li {
-  color: var(--text-muted);
-  font-size: 0.88rem;
-}
-
-.card ul {
-  list-style: none;
-  padding: 0;
-}
-
-.card ul li {
-  padding: 0.3rem 0;
-  padding-left: 1.1rem;
-  position: relative;
-}
-
-.card ul li::before {
-  content: '›';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-/* ── Spec Rows ── */
-.spec-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.35rem 0;
+  gap: 8px;
   border-bottom: 1px solid var(--border);
-  font-size: 0.88rem;
 }
 
-.spec-row:last-child { border-bottom: none; }
-.spec-label { color: var(--text-muted); }
-.spec-value { color: var(--text); font-weight: 600; text-align: right; }
+.setup-card-header.blue { background: var(--cdim); color: var(--c); border-bottom-color: rgba(34, 211, 238, .2); }
+.setup-card-header.orange { background: var(--ordim); color: var(--or); border-bottom-color: rgba(249, 115, 22, .2); }
+.setup-card-header.green { background: var(--grdim); color: var(--gr); border-bottom-color: rgba(16, 185, 129, .2); }
+.setup-card-header.purple { background: var(--pudim); color: var(--pu); border-bottom-color: rgba(139, 92, 246, .2); }
+.setup-card-header.yellow { background: var(--yedim); color: var(--ye); border-bottom-color: rgba(234, 179, 8, .2); }
 
-/* ── Feature List ── */
-.feature-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 0.75rem;
+/* ── Callout Boxes ── */
+.caveat {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--yedim);
+  border: 1px solid rgba(234, 179, 8, .2);
+  border-left: 3px solid var(--ye);
+  padding: 10px 12px;
+  border-radius: var(--r);
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--tx2);
 }
 
-.feature-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
+.caveat strong { color: var(--ye); }
+
+.tip-box {
+  background: var(--cdim);
+  border: 1px solid rgba(34, 211, 238, .2);
+  border-left: 3px solid var(--c);
+  padding: 10px 12px;
+  border-radius: var(--r);
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--tx2);
+}
+
+.tip-box strong { color: var(--c); }
+
+/* ── Tags / Badges ── */
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
   border-radius: 10px;
-  padding: 1rem;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .05em;
 }
 
-.feature-item h4 {
-  font-size: 0.9rem;
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-  color: var(--text);
-}
-
-.feature-item p {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
+.tag-cad { background: var(--cdim); color: var(--c); border: 1px solid rgba(34, 211, 238, .25); }
+.tag-art { background: var(--pudim); color: var(--pu); border: 1px solid rgba(139, 92, 246, .25); }
+.tag-arch { background: var(--ordim); color: var(--or); border: 1px solid rgba(249, 115, 22, .25); }
+.tag-game { background: var(--grdim); color: var(--gr); border: 1px solid rgba(16, 185, 129, .25); }
+.tag-warn { background: var(--yedim); color: var(--ye); border: 1px solid rgba(234, 179, 8, .25); }
+.tag-good { background: var(--grdim); color: var(--gr); border: 1px solid rgba(16, 185, 129, .25); }

@@ -1,18 +1,68 @@
-/* ── Mobile Breakpoints ── */
+/* ── Responsive Breakpoints ── */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .mapper-wrap { grid-template-columns: 1fr; }
+  .app-content { grid-template-columns: 1fr; }
+  .dof-grid { grid-template-columns: 1fr 1fr; }
+  #search { width: 140px; }
+}
+
+/* Small tablet / large phone */
 @media (max-width: 768px) {
-  .nav-links { display: none; }
-  .nav-links.open {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 56px;
-    left: 0;
-    right: 0;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    padding: 0.5rem;
+  #sidebar {
+    position: fixed;
+    left: -220px;
+    top: 0;
+    bottom: 0;
+    z-index: 200;
+    transition: left .3s cubic-bezier(.4, 0, .2, 1);
   }
-  .hamburger { display: block; }
-  .card-grid { grid-template-columns: 1fr; }
-  .axis-grid { grid-template-columns: repeat(2, 1fr); }
+
+  #sidebar.mobile-open { left: 0; }
+  #sidebar.collapsed { width: 220px; left: -220px; }
+  #sidebar.collapsed.mobile-open { left: 0; }
+
+  /* Overlay behind sidebar */
+  .sb-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .6);
+    z-index: 199;
+  }
+
+  .sb-overlay.visible { display: block; }
+
+  /* Hamburger button in topbar */
+  #mobile-menu-btn { display: flex; }
+
+  #topbar { padding: 0 12px; }
+  #content { padding: 16px; }
+  .home-hero { padding: 20px; }
+  .home-hero h1 { font-size: 28px; }
+  .hero-stats { gap: 16px; }
+  .hero-stat-val { font-size: 22px; }
+  .qt-grid { grid-template-columns: 1fr; }
+  .home-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .app-hero { flex-direction: column; gap: 12px; padding: 14px; }
+  .app-hero-icon { font-size: 28px; }
+  .app-hero-title { font-size: 20px; }
+
+  #search-overlay { left: 0 !important; }
+}
+
+/* Phone */
+@media (max-width: 480px) {
+  .dof-grid { grid-template-columns: 1fr; }
+  .home-grid { grid-template-columns: 1fr; }
+  .app-picker { grid-template-columns: 1fr; }
+  #search { width: 100px; font-size: 11px; }
+  #topbar-title { font-size: 13px; }
+  .status-pill { display: none; }
+  .mapper-wrap { gap: 12px; }
+  .btn-map-table td { padding: 6px 8px; font-size: 11px; }
+  .btn-map-table td:first-child { font-size: 9px; }
+  .btn-map-table td:last-child { display: none; }
+  .setting-row { font-size: 11px; flex-wrap: wrap; gap: 4px; }
 }

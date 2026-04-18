@@ -1,33 +1,56 @@
-/* ── Tables ── */
-.table-wrap {
-  overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+/* ── Button Map Tables ── */
+.btn-map-table { width: 100%; }
+.btn-map-table tr { border-bottom: 1px solid var(--border); }
+.btn-map-table tr:last-child { border-bottom: none; }
+.btn-map-table tr:hover td { background: var(--s2); }
+
+.btn-map-table td {
+  padding: 8px 14px;
+  vertical-align: top;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-}
-
-thead { background: rgba(59,130,246,0.08); }
-
-th {
-  text-align: left;
-  padding: 0.75rem 1rem;
-  font-weight: 700;
-  color: var(--text);
+.btn-map-table td:first-child {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--c);
   white-space: nowrap;
-  border-bottom: 1px solid var(--border);
+  width: 70px;
 }
 
-td {
-  padding: 0.6rem 1rem;
-  color: var(--text-muted);
-  border-bottom: 1px solid var(--border);
+.btn-map-table td:nth-child(2) {
+  font-size: 12px;
+  color: var(--tx);
+  font-weight: 500;
 }
 
-tr:last-child td { border-bottom: none; }
-tr:hover td { background: var(--surface-hover); }
+.btn-map-table td:last-child {
+  font-size: 11px;
+  color: var(--tx2);
+  font-style: italic;
+}
+
+/* ── Settings List ── */
+.settings-list { padding: 12px 14px; }
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.setting-row:last-child { border-bottom: none; }
+.setting-key { color: var(--tx2); }
+
+.setting-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--c);
+}
+
+.setting-val.on { color: var(--gr); }
+.setting-val.off { color: var(--re); }
+.setting-val.warn { color: var(--ye); }

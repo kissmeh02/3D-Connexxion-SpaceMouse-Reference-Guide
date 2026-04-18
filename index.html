@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3Dconnexion SpaceMouse Reference Guide</title>
-  <meta name="description" content="The ultimate reference guide for all 3Dconnexion SpaceMouse, CadMouse, and Keyboard Pro products — every button, function, setting, and feature documented.">
+  <title>SpaceMouse Enterprise — Interactive Reference</title>
+  <meta name="description" content="The ultimate interactive reference guide for the 3Dconnexion SpaceMouse Enterprise — every button, function, axis, driver setting, and per-app optimal setup documented.">
 
   <!-- Open Graph / Notion Embed Support -->
-  <meta property="og:title" content="3Dconnexion SpaceMouse Reference Guide">
-  <meta property="og:description" content="Complete reference for every 3Dconnexion SpaceMouse model, button, 6DoF axis, navigation mode, driver setting, and supported application.">
+  <meta property="og:title" content="3Dconnexion SpaceMouse Enterprise Reference Guide">
+  <meta property="og:description" content="Complete interactive reference for every SpaceMouse Enterprise button, 6DoF axis, navigation mode, driver setting, and 16 supported applications.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kissmeh02.github.io/3D-Connexxion-SpaceMouse-Reference-Guide/">
   <meta property="og:image" content="https://kissmeh02.github.io/3D-Connexxion-SpaceMouse-Reference-Guide/og-image.svg">
@@ -18,541 +18,403 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="3Dconnexion SpaceMouse Reference Guide">
-  <meta name="twitter:description" content="Complete reference for every 3Dconnexion SpaceMouse model, button, 6DoF axis, navigation mode, and driver setting.">
+  <meta name="twitter:title" content="3Dconnexion SpaceMouse Enterprise Reference Guide">
+  <meta name="twitter:description" content="Complete interactive reference for every SpaceMouse Enterprise button, 6DoF axis, and per-app optimal setup.">
 
   <link rel="canonical" href="https://kissmeh02.github.io/3D-Connexxion-SpaceMouse-Reference-Guide/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <!-- Stylesheets — split by responsibility -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/cards.css">
   <link rel="stylesheet" href="css/tables.css">
   <link rel="stylesheet" href="css/axis.css">
   <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/mapper.css">
   <link rel="stylesheet" href="css/search.css">
-  <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+<div id="app">
 
-<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
-<nav class="top-nav">
-  <div class="nav-inner">
-    <a href="#" class="nav-brand">🎮 <span>SpaceMouse</span> Reference</a>
-    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
-    <ul class="nav-links">
-      <li><a href="#products">Products</a></li>
-      <li><a href="#6dof">6DoF Axes</a></li>
-      <li><a href="#buttons">Buttons</a></li>
-      <li><a href="#navigation">Navigation</a></li>
-      <li><a href="#driver">3DxWare</a></li>
-      <li><a href="#connectivity">Connectivity</a></li>
-      <li><a href="#cadmouse">CadMouse</a></li>
-      <li><a href="#keyboard">Keyboard</a></li>
-      <li><a href="#apps">Supported Apps</a></li>
-      <li><a href="#comparison">Comparison</a></li>
-    </ul>
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon">SM</div>
+    <div class="sb-logo-text">SpaceMouse Ref</div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section-label">NAVIGATION</div>
+    <div class="nav-item active" data-page="home" onclick="nav('home',this)">
+      <span class="ni-icon">&#8962;</span><span class="ni-label">Home</span>
+    </div>
+    <div class="nav-item" data-page="mapper" onclick="nav('mapper',this)">
+      <span class="ni-icon">&#9000;</span><span class="ni-label">Button Mapper</span>
+    </div>
+    <div class="nav-item" data-page="dof" onclick="nav('dof',this)">
+      <span class="ni-icon">&#10227;</span><span class="ni-label">6DoF Axes</span>
+    </div>
+
+    <div class="sb-section-label" style="margin-top:8px">CAD / ENGINEERING</div>
+    <div class="nav-item" data-page="solidworks" onclick="nav('solidworks',this)">
+      <span class="ni-icon">&#128295;</span><span class="ni-label">SOLIDWORKS</span>
+      <span class="ni-badge">&#9733;</span>
+    </div>
+    <div class="nav-item" data-page="inventor" onclick="nav('inventor',this)">
+      <span class="ni-icon">&#9881;</span><span class="ni-label">Autodesk Inventor</span>
+    </div>
+    <div class="nav-item" data-page="autocad" onclick="nav('autocad',this)">
+      <span class="ni-icon">&#128208;</span><span class="ni-label">AutoCAD</span>
+    </div>
+    <div class="nav-item" data-page="fusion" onclick="nav('fusion',this)">
+      <span class="ni-icon">&#128297;</span><span class="ni-label">Fusion 360</span>
+    </div>
+    <div class="nav-item" data-page="catia" onclick="nav('catia',this)">
+      <span class="ni-icon">&#9992;</span><span class="ni-label">CATIA</span>
+    </div>
+    <div class="nav-item" data-page="creo" onclick="nav('creo',this)">
+      <span class="ni-icon">&#127981;</span><span class="ni-label">PTC Creo</span>
+    </div>
+    <div class="nav-item" data-page="nx" onclick="nav('nx',this)">
+      <span class="ni-icon">&#128760;</span><span class="ni-label">Siemens NX</span>
+    </div>
+
+    <div class="sb-section-label" style="margin-top:8px">3D ART / DCC</div>
+    <div class="nav-item" data-page="blender" onclick="nav('blender',this)">
+      <span class="ni-icon">&#129376;</span><span class="ni-label">Blender</span>
+    </div>
+    <div class="nav-item" data-page="maya" onclick="nav('maya',this)">
+      <span class="ni-icon">&#127916;</span><span class="ni-label">Autodesk Maya</span>
+    </div>
+    <div class="nav-item" data-page="3dsmax" onclick="nav('3dsmax',this)">
+      <span class="ni-icon">&#127922;</span><span class="ni-label">3ds Max</span>
+    </div>
+    <div class="nav-item" data-page="cinema4d" onclick="nav('cinema4d',this)">
+      <span class="ni-icon">&#127902;</span><span class="ni-label">Cinema 4D</span>
+    </div>
+    <div class="nav-item" data-page="zbrush" onclick="nav('zbrush',this)">
+      <span class="ni-icon">&#128511;</span><span class="ni-label">ZBrush</span>
+    </div>
+    <div class="nav-item" data-page="houdini" onclick="nav('houdini',this)">
+      <span class="ni-icon">&#127744;</span><span class="ni-label">Houdini</span>
+    </div>
+
+    <div class="sb-section-label" style="margin-top:8px">ARCH / DESIGN</div>
+    <div class="nav-item" data-page="rhino" onclick="nav('rhino',this)">
+      <span class="ni-icon">&#129430;</span><span class="ni-label">Rhino 3D</span>
+    </div>
+    <div class="nav-item" data-page="sketchup" onclick="nav('sketchup',this)">
+      <span class="ni-icon">&#127968;</span><span class="ni-label">SketchUp Pro</span>
+    </div>
+
+    <div class="sb-section-label" style="margin-top:8px">GAME / REALTIME</div>
+    <div class="nav-item" data-page="unreal" onclick="nav('unreal',this)">
+      <span class="ni-icon">&#127918;</span><span class="ni-label">Unreal Engine</span>
+    </div>
+    <div class="nav-item" data-page="unity" onclick="nav('unity',this)">
+      <span class="ni-icon">&#128377;</span><span class="ni-label">Unity</span>
+    </div>
+  </div>
+  <div class="sb-footer">
+    <button id="collapse-btn" onclick="toggleSidebar()">
+      <span style="font-size:16px" id="collapse-icon">&#9664;</span>
+      <span class="ni-label" style="font-size:13px;color:var(--tx2)">Collapse</span>
+    </button>
   </div>
 </nav>
 
-<!-- ═══════════════════ HERO ═══════════════════ -->
-<header class="hero">
-  <h1>3Dconnexion <span>SpaceMouse</span><br>Reference Guide</h1>
-  <p>The complete reference for every model, button, 6DoF axis, navigation mode, driver setting, and supported application.</p>
-  <div class="badge-row">
-    <span class="badge blue">10+ Devices</span>
-    <span class="badge green">6 Degrees of Freedom</span>
-    <span class="badge purple">300+ Supported Apps</span>
-  </div>
-</header>
+<!-- Mobile sidebar overlay -->
+<div id="sb-overlay" class="sb-overlay" onclick="closeMobileMenu()"></div>
 
-<!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
-<div class="container">
-  <div class="search-bar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-    <input type="text" id="search" placeholder="Search models, features, buttons, settings…" autocomplete="off">
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<div id="main">
+  <div id="topbar">
+    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open navigation menu">&#9776;</button>
+    <div id="topbar-title">Home</div>
+    <div id="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input id="search" type="text" placeholder="Search... (Ctrl+K)" oninput="doSearch(this.value)" onfocus="openSearch(this.value)">
+    </div>
+    <div class="status-pill"><span class="status-dot"></span>3DX-700056</div>
   </div>
 
-  <!-- ── Product Lineup ── -->
-  <section class="section" id="products">
-    <div class="section-header">
-      <div class="section-icon blue">🖲️</div>
-      <h2>Product Lineup</h2>
-    </div>
-    <div class="card-grid">
-      <div class="card" data-search="spacemouse compact wired entry">
-        <h3>SpaceMouse Compact <span class="model-badge">3DX-700059</span></h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">2 programmable</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">6DoF controller cap</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">USB wired</span></div>
-        <div class="spec-row"><span class="spec-label">Modifiers</span><span class="spec-value">None</span></div>
-        <div class="spec-row"><span class="spec-label">Base</span><span class="spec-value">Brushed steel</span></div>
-        <div class="spec-row"><span class="spec-label">Radial Menus</span><span class="spec-value">2 (via buttons)</span></div>
-        <div class="spec-row"><span class="spec-label">Best For</span><span class="spec-value">Entry-level / minimal desk space</span></div>
-      </div>
-      <div class="card" data-search="spacemouse wireless bluetooth battery portable">
-        <h3>SpaceMouse Wireless <span class="model-badge">3DX-700115</span></h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">2 programmable</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">6DoF controller cap</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">Bluetooth LE / 2.4 GHz / USB-C</span></div>
-        <div class="spec-row"><span class="spec-label">Battery</span><span class="spec-value">~1 month (rechargeable)</span></div>
-        <div class="spec-row"><span class="spec-label">Extras</span><span class="spec-value">Carry case, status LED</span></div>
-        <div class="spec-row"><span class="spec-label">Best For</span><span class="spec-value">Mobile / multi-device setups</span></div>
-      </div>
-      <div class="card" data-search="spacemouse pro wired 15 buttons professional">
-        <h3>SpaceMouse Pro <span class="model-badge">3DX-700040</span></h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">15 programmable</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">6DoF controller cap</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">USB wired</span></div>
-        <div class="spec-row"><span class="spec-label">Modifiers</span><span class="spec-value">Ctrl, Alt, Shift, Esc</span></div>
-        <div class="spec-row"><span class="spec-label">QuickView Keys</span><span class="spec-value">4</span></div>
-        <div class="spec-row"><span class="spec-label">Hand Rest</span><span class="spec-value">Full-size soft-coated</span></div>
-        <div class="spec-row"><span class="spec-label">Best For</span><span class="spec-value">Professional CAD workflows</span></div>
-      </div>
-      <div class="card" data-search="spacemouse pro wireless bluetooth battery professional">
-        <h3>SpaceMouse Pro Wireless <span class="model-badge">BT Edition</span></h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">15 programmable</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">6DoF controller cap</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">Bluetooth LE / 2.4 GHz / USB</span></div>
-        <div class="spec-row"><span class="spec-label">Battery</span><span class="spec-value">1100 mAh (~1 month)</span></div>
-        <div class="spec-row"><span class="spec-label">Modifiers</span><span class="spec-value">Ctrl, Alt, Shift, Esc</span></div>
-        <div class="spec-row"><span class="spec-label">OSD</span><span class="spec-value">Yes — shows button assignments</span></div>
-        <div class="spec-row"><span class="spec-label">Best For</span><span class="spec-value">Pro users needing portability</span></div>
-      </div>
-      <div class="card" data-search="spacemouse enterprise 31 buttons lcd display premium">
-        <h3>SpaceMouse Enterprise <span class="model-badge">3DX-700056</span></h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">31 programmable</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">6DoF controller cap</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">USB wired</span></div>
-        <div class="spec-row"><span class="spec-label">Modifiers</span><span class="spec-value">8: Ctrl, Alt, Shift, Esc, Enter, Space, Del, Tab</span></div>
-        <div class="spec-row"><span class="spec-label">LCD Display</span><span class="spec-value">12 function keys with context-aware icons</span></div>
-        <div class="spec-row"><span class="spec-label">QuickView Keys</span><span class="spec-value">5 (10 views via short/long press)</span></div>
-        <div class="spec-row"><span class="spec-label">CustomView Keys</span><span class="spec-value">3 (store &amp; recall user views)</span></div>
-        <div class="spec-row"><span class="spec-label">Best For</span><span class="spec-value">Power users &amp; enterprise teams</span></div>
-      </div>
-      <div class="card" data-search="spacemouse enterprise kit bundle cadmouse pad">
-        <h3>SpaceMouse Enterprise Kit 2 <span class="model-badge">Bundle</span></h3>
-        <div class="spec-row"><span class="spec-label">Includes</span><span class="spec-value">Enterprise + CadMouse Pro Wireless + Pad</span></div>
-        <div class="spec-row"><span class="spec-label">Benefit</span><span class="spec-value">28.6% less finger movement/hr</span></div>
-        <div class="spec-row"><span class="spec-label">Best For</span><span class="spec-value">Complete ergonomic workstation</span></div>
-      </div>
-    </div>
-  </section>
+  <div id="content">
 
-  <!-- ── 6DoF Axes ── -->
-  <section class="section" id="6dof">
-    <div class="section-header">
-      <div class="section-icon green">⟐</div>
-      <h2>6 Degrees of Freedom (6DoF)</h2>
-    </div>
-    <p style="color:var(--text-muted);margin-bottom:1rem;font-size:0.9rem;">All SpaceMouse devices use a patented 6DoF sensor cap. All six axes can be manipulated simultaneously for fluid, natural 3D navigation.</p>
-    <div class="axis-type-label">Translation (3 axes)</div>
-    <div class="axis-grid" style="margin-bottom:1rem;">
-      <div class="axis-card"><div class="axis-label">X-Axis</div><div class="axis-name">Pan Left / Right</div><div class="axis-desc">Push cap left or right to pan horizontally</div></div>
-      <div class="axis-card"><div class="axis-label">Y-Axis</div><div class="axis-name">Pan Up / Down</div><div class="axis-desc">Lift cap up or press down to pan vertically</div></div>
-      <div class="axis-card"><div class="axis-label">Z-Axis</div><div class="axis-name">Zoom In / Out</div><div class="axis-desc">Push cap forward (zoom in) or pull back (zoom out)</div></div>
-    </div>
-    <div class="axis-type-label">Rotation (3 axes)</div>
-    <div class="axis-grid">
-      <div class="axis-card"><div class="axis-label">Pitch</div><div class="axis-name">Tilt Forward / Back</div><div class="axis-desc">Tilt cap forward or backward — rotates around horizontal X-axis</div></div>
-      <div class="axis-card"><div class="axis-label">Yaw</div><div class="axis-name">Twist Left / Right</div><div class="axis-desc">Twist cap left or right — rotates around vertical Y-axis</div></div>
-      <div class="axis-card"><div class="axis-label">Roll</div><div class="axis-name">Tilt Left / Right</div><div class="axis-desc">Tilt cap sideways — rotates around depth Z-axis</div></div>
-    </div>
-  </section>
+    <!-- ═══ HOME PAGE ═══ -->
+    <div class="page active" id="pg-home">
+      <div class="home-hero">
+        <div class="home-hero-tag">3Dconnexion &middot; Enterprise &middot; Interactive Reference</div>
+        <h1>SpaceMouse<br><em>Enterprise</em></h1>
+        <p>Complete interactive reference guide. Select any application from the sidebar to see the optimal button configuration, axis settings, and pro workflow tips.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-val">31</div><div class="hero-stat-label">Buttons</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">6</div><div class="hero-stat-label">DoF Axes</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">16</div><div class="hero-stat-label">Apps Covered</div></div>
+          <div class="hero-stat"><div class="hero-stat-val">300+</div><div class="hero-stat-label">Compatible Apps</div></div>
+        </div>
+      </div>
 
-  <!-- ── Button Maps ── -->
-  <section class="section" id="buttons">
-    <div class="section-header">
-      <div class="section-icon orange">⊞</div>
-      <h2>Button Maps by Model</h2>
-    </div>
-    <div class="card-grid">
-      <div class="card" data-search="compact buttons radial menu">
-        <h3>SpaceMouse Compact</h3>
-        <ul>
-          <li><strong>Button 1:</strong> Opens Radial Menu 1 (up to 4 commands)</li>
-          <li><strong>Button 2:</strong> Opens Radial Menu 2 (up to 4 commands)</li>
-          <li>Each button configurable in 3DxWare to any command, shortcut, or macro</li>
-        </ul>
+      <div class="sec-label">QUICK ACCESS &mdash; APP SETUPS</div>
+      <div class="home-grid">
+        <div class="home-card" onclick="nav('solidworks',null)"><span class="home-card-badge badge-cad">CAD &#9733;</span><div class="home-card-icon">&#128295;</div><div class="home-card-title">SOLIDWORKS</div><div class="home-card-desc">Full Part / Assembly / Drawing profiles with macro suggestions</div></div>
+        <div class="home-card" onclick="nav('inventor',null)"><span class="home-card-badge badge-cad">CAD</span><div class="home-card-icon">&#9881;</div><div class="home-card-title">Autodesk Inventor</div><div class="home-card-desc">Environment-specific button maps for all design workflows</div></div>
+        <div class="home-card" onclick="nav('fusion',null)"><span class="home-card-badge badge-cad">CAD</span><div class="home-card-icon">&#128297;</div><div class="home-card-title">Fusion 360</div><div class="home-card-desc">SDK v4.0 setup, Lock Horizon, environment switching</div></div>
+        <div class="home-card" onclick="nav('autocad',null)"><span class="home-card-badge badge-cad">CAD</span><div class="home-card-icon">&#128208;</div><div class="home-card-title">AutoCAD</div><div class="home-card-desc">Optimal 2D and 3D mode button configuration</div></div>
+        <div class="home-card" onclick="nav('blender',null)"><span class="home-card-badge badge-art">ART</span><div class="home-card-icon">&#129376;</div><div class="home-card-title">Blender</div><div class="home-card-desc">NDOF setup, internal keymap notes, Fly Mode config</div></div>
+        <div class="home-card" onclick="nav('maya',null)"><span class="home-card-badge badge-art">ART</span><div class="home-card-icon">&#127916;</div><div class="home-card-title">Autodesk Maya</div><div class="home-card-desc">Animation and modeling workflow setup with LCD icons</div></div>
+        <div class="home-card" onclick="nav('cinema4d',null)"><span class="home-card-badge badge-new">FULL</span><div class="home-card-icon">&#127902;</div><div class="home-card-title">Cinema 4D</div><div class="home-card-desc">Native Maxon &times; 3Dconnexion deep integration</div></div>
+        <div class="home-card" onclick="nav('unreal',null)"><span class="home-card-badge badge-new">GAME</span><div class="home-card-icon">&#127918;</div><div class="home-card-title">Unreal Engine</div><div class="home-card-desc">Level editor navigation, walk mode, viewport config</div></div>
+        <div class="home-card" onclick="nav('rhino',null)"><span class="home-card-badge badge-eng">ARCH</span><div class="home-card-icon">&#129430;</div><div class="home-card-title">Rhino 3D</div><div class="home-card-desc">Lock Horizon, popup menu, parallel view setup</div></div>
+        <div class="home-card" onclick="nav('zbrush',null)"><span class="home-card-badge badge-art">ART</span><div class="home-card-icon">&#128511;</div><div class="home-card-title">ZBrush</div><div class="home-card-desc">Sculpting workflow, brush control button mapping</div></div>
       </div>
-      <div class="card" data-search="pro buttons quickview rotation toggle fit menu modifier">
-        <h3>SpaceMouse Pro / Pro Wireless</h3>
-        <ul>
-          <li><strong>4 App Command Buttons:</strong> Above controller cap — programmable per application</li>
-          <li><strong>4 Keyboard Modifiers:</strong> Ctrl, Alt, Shift, Esc</li>
-          <li><strong>4 QuickView Keys:</strong> Snap to Front, Back, Top, Bottom, Left, Right, Iso views</li>
-          <li><strong>Rotation Toggle:</strong> Lock/unlock rotation for pan-zoom-only mode</li>
-          <li><strong>Menu Button:</strong> Opens context-sensitive menu</li>
-          <li><strong>Fit Button:</strong> Center &amp; zoom-to-fit the model on screen</li>
-        </ul>
-      </div>
-      <div class="card" data-search="enterprise buttons lcd function keys customview modifiers">
-        <h3>SpaceMouse Enterprise</h3>
-        <ul>
-          <li><strong>12 Intelligent Function Keys:</strong> LCD display shows context-aware app icons; auto-switch per app &amp; environment</li>
-          <li><strong>8 Keyboard Modifiers:</strong> Ctrl, Alt, Shift, Esc, Enter, Space, Delete, Tab</li>
-          <li><strong>5 QuickView Keys:</strong> 10 views via short press / long press</li>
-          <li><strong>3 CustomView Keys:</strong> Hold to save current view, tap to recall</li>
-          <li><strong>Rotation Toggle:</strong> Lock/unlock rotation</li>
-          <li><strong>Menu Button:</strong> Context-sensitive menu</li>
-          <li><strong>Fit Button:</strong> Center &amp; zoom-to-fit</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── Navigation Modes ── -->
-  <section class="section" id="navigation">
-    <div class="section-header">
-      <div class="section-icon purple">🧭</div>
-      <h2>Navigation Modes</h2>
-    </div>
-    <div class="card-grid">
-      <div class="card" data-search="object mode manipulation push rotate">
-        <h3>Object Mode</h3>
-        <p>Behaves as if reaching into the screen and holding the object. Push left → object moves left. Twist right → object rotates right. Most intuitive for manipulating parts and assemblies.</p>
-      </div>
-      <div class="card" data-search="camera mode walk navigate scene">
-        <h3>Camera Mode</h3>
-        <p>Controller cap acts as a camera. Push forward → camera moves into the scene. Push left → camera moves left (scene shifts right). Like walking around in the environment.</p>
-      </div>
-      <div class="card" data-search="target camera mode orbit inspect">
-        <h3>Target Camera Mode</h3>
-        <p>Orbits around a fixed target point. Push forward → camera approaches target. Ideal for inspecting specific areas of a model from multiple angles.</p>
-      </div>
-      <div class="card" data-search="fly mode flight architecture walkthrough vr">
-        <h3>Fly Mode</h3>
-        <p>Free-flight camera navigation. Push forward → fly into the scene. Full unrestricted movement through 3D environments. Perfect for architectural walkthroughs and VR exploration.</p>
+      <div class="quick-tips">
+        <div class="qt-title">&#9889; Essential First-Setup Tips</div>
+        <div class="qt-grid">
+          <div class="qt-item"><span class="qt-icon">&#128205;</span><div class="qt-text"><strong>Position:</strong> Place SpaceMouse on the opposite side of your keyboard from your regular mouse &mdash; left hand navigates, right hand creates.</div></div>
+          <div class="qt-item"><span class="qt-icon">&#9881;</span><div class="qt-text"><strong>Driver:</strong> Always install 3DxWare 10 &mdash; free from 3dconnexion.com/drivers. The MENU button opens settings directly. Required for LCD icons.</div></div>
+          <div class="qt-item"><span class="qt-icon">&#127919;</span><div class="qt-text"><strong>Sensitivity:</strong> First session? Reduce global speed by 30%. Set rotation axes 20% slower than translation for precision control.</div></div>
+          <div class="qt-item"><span class="qt-icon">&#127968;</span><div class="qt-text"><strong>FIT button:</strong> Your panic button. Anytime you lose the model, press FIT to snap it back to screen center at full scale.</div></div>
+          <div class="qt-item"><span class="qt-icon">&#128065;</span><div class="qt-text"><strong>CustomViews:</strong> Save your 3 most-used inspection angles to CV1/CV2/CV3 at session start. Long-press to save, short-press to recall.</div></div>
+          <div class="qt-item"><span class="qt-icon">&#128260;</span><div class="qt-text"><strong>Object vs Camera:</strong> Most CAD apps default to Object Mode (model moves with cap). Switch to Camera Mode for game engines / fly-through work.</div></div>
+        </div>
       </div>
     </div>
-    <h3 style="margin-top:1.5rem;margin-bottom:0.75rem;font-size:1rem;">Rotation &amp; View Features</h3>
-    <div class="feature-list">
-      <div class="feature-item" data-search="rotation toggle lock unlock sketch"><h4>Rotation Toggle</h4><p>Lock/unlock rotation for pan-and-zoom-only navigation. Auto-disables rotation when entering sketch mode (configurable).</p></div>
-      <div class="feature-item" data-search="auto rotation center pivot"><h4>Auto Rotation Center</h4><p>Dynamically sets rotation pivot: model center when fully visible, view center when zoomed in.</p></div>
-      <div class="feature-item" data-search="selection based rotation pivot geometry"><h4>Selection-Based Rotation</h4><p>Uses selected geometry to calculate rotation pivot point for precise inspection.</p></div>
-      <div class="feature-item" data-search="quickview snap orthographic isometric front back top bottom"><h4>QuickView Keys</h4><p>Instantly snap to standard views: Front, Back, Top, Bottom, Left, Right, Isometric. Enterprise: 10 views via short/long press on 5 keys.</p></div>
-      <div class="feature-item" data-search="customview save recall enterprise camera position"><h4>CustomView Keys (Enterprise)</h4><p>3 keys to store &amp; recall custom camera positions. Hold to save, tap to recall.</p></div>
-      <div class="feature-item" data-search="fit center zoom-to-fit"><h4>Fit</h4><p>Centers the entire model on screen. Prevents losing objects in 3D space.</p></div>
-      <div class="feature-item" data-search="quickzoom zoom cursor thumb"><h4>QuickZoom</h4><p>Zoom toward / away from the detail under the mouse cursor. Hold for continuous zoom. Available on CadMouse thumb buttons or any SpaceMouse button.</p></div>
-    </div>
-  </section>
 
-  <!-- ── 3DxWare Driver ── -->
-  <section class="section" id="driver">
-    <div class="section-header">
-      <div class="section-icon cyan">⚙️</div>
-      <h2>3DxWare 10 Driver Software</h2>
-    </div>
-    <div class="card-grid">
-      <div class="card" data-search="speed sensitivity per-axis slider master">
-        <h3>Speed &amp; Sensitivity</h3>
-        <ul>
-          <li><strong>Master Speed Slider:</strong> Single control for all movement</li>
-          <li><strong>Per-Axis Sliders:</strong> Individual speed for each of the 6 DoF</li>
-          <li><strong>Axis Reversal:</strong> Reverse direction on any individual axis</li>
-          <li><strong>Dominant Filter:</strong> Restricts input to strongest single axis</li>
-          <li><strong>Deadzone:</strong> Adjustable threshold below which cap movement is ignored (global, per-app, or per-axis via XML)</li>
-          <li><strong>Acceleration Curves:</strong> Configurable via advanced settings</li>
-        </ul>
-      </div>
-      <div class="card" data-search="button assignment command shortcut macro radial menu customize">
-        <h3>Button Customization</h3>
-        <ul>
-          <li><strong>Application Commands:</strong> Browse/search commands organized by category</li>
-          <li><strong>Keyboard Shortcuts:</strong> Assign any key or key combination</li>
-          <li><strong>Macros:</strong> Custom keystroke sequences with text and delay steps</li>
-          <li><strong>Radial Menus:</strong> Up to 8 commands per menu, assignable to any button</li>
-          <li><strong>Smart Assignment:</strong> Auto-assigns most-used commands per app</li>
-        </ul>
-      </div>
-      <div class="card" data-search="macro editor keystroke text delay drag reorder xml pause">
-        <h3>Macro Editor</h3>
-        <ul>
-          <li>Create custom macros with keystroke sequences</li>
-          <li>"Text" steps for inserting text blocks</li>
-          <li>"Delay" steps with configurable milliseconds</li>
-          <li>Drag-and-drop step reordering</li>
-          <li>Advanced: manual XML for <code>&lt;Pause&gt;</code> insertion</li>
-          <li>Note: macros send press-and-release; use Keyboard category for hold keys</li>
-        </ul>
-      </div>
-      <div class="card" data-search="radial menu 8 commands per-app environment pre-defined custom">
-        <h3>Radial Menus</h3>
-        <ul>
-          <li>Up to 8 commands per radial menu</li>
-          <li>Assign app commands, shortcuts, or macros to sections</li>
-          <li>Application &amp; environment-specific (auto-switches)</li>
-          <li>Pre-defined menus provided per supported application</li>
-          <li>Custom menus created through 3Dconnexion Settings</li>
-          <li>Limitation: cannot pin to screen or change background color</li>
-        </ul>
-      </div>
-      <div class="card" data-search="profile application-specific auto-detect environment export import xml config">
-        <h3>Application Profiles</h3>
-        <ul>
-          <li>Auto-detects active application and loads corresponding profile</li>
-          <li>Switches per environment within an app (e.g., Part vs Assembly vs Drawing)</li>
-          <li>Export / import settings for backup and sharing</li>
-          <li>Config stored at: <code>%AppData%\3Dconnexion\3DxWare\Cfg\</code></li>
-        </ul>
-      </div>
-      <div class="card" data-search="on-screen display OSD button assignment hold">
-        <h3>On-Screen Display (OSD)</h3>
-        <ul>
-          <li>Shows current button assignments on screen</li>
-          <li>Activated by pressing and holding any 3Dconnexion button</li>
-          <li>Can be enabled/disabled in settings</li>
-          <li>Keyboard Pro keys also support OSD</li>
-        </ul>
-      </div>
-      <div class="card" data-search="axis filtering disable individual reverse dominant deadband deadzone xml global">
-        <h3>Axis Filtering &amp; Advanced</h3>
-        <ul>
-          <li>Enable/disable individual axes</li>
-          <li>Reverse axis direction per-axis</li>
-          <li>Dominant Mode: restrict to single strongest axis</li>
-          <li>Deadzone: adjustable via Global.xml or per-app XML</li>
-          <li>Calibration and alignment tools</li>
-          <li>Navigation mode selection per application</li>
-        </ul>
-      </div>
-      <div class="card" data-search="device management universal receiver pair 5 devices single driver">
-        <h3>Device Management</h3>
-        <ul>
-          <li>Universal 2.4 GHz USB Receiver pairs up to 5 devices</li>
-          <li>Easy pairing interface in 3DxWare</li>
-          <li>Single driver for all 3Dconnexion devices</li>
-          <li>Supports SpaceMouse, CadMouse, Keyboard, Numpad simultaneously</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    <!-- ═══ BUTTON MAPPER PAGE ═══ -->
+    <div class="page" id="pg-mapper">
+      <div class="sec-label">INTERACTIVE BUTTON MAPPER</div>
+      <div class="mapper-wrap">
+        <div class="device-visual">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--tx3);margin-bottom:12px;letter-spacing:.1em">CLICK ANY BUTTON TO SEE DETAILS &amp; RECOMMENDATIONS</div>
+          <div class="device-svg-container">
+            <svg id="dev-svg" viewBox="0 0 760 430" style="width:100%;max-width:760px;height:auto">
+              <defs>
+                <filter id="glow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,5 L3,0 L6,5" fill="none" stroke="#22d3ee" stroke-width="1.2"/></marker>
+                <marker id="ahd" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto"><path d="M0,1 L3,6 L6,1" fill="none" stroke="#22d3ee" stroke-width="1.2"/></marker>
+                <marker id="ahl" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M5,0 L0,3 L5,6" fill="none" stroke="#22d3ee" stroke-width="1.2"/></marker>
+                <marker id="ahr" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M1,0 L6,3 L1,6" fill="none" stroke="#22d3ee" stroke-width="1.2"/></marker>
+              </defs>
 
-  <!-- ── Connectivity Matrix ── -->
-  <section class="section" id="connectivity">
-    <div class="section-header">
-      <div class="section-icon blue">🔌</div>
-      <h2>Connectivity Matrix</h2>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Model</th><th>USB Wired</th><th>Bluetooth LE</th><th>2.4 GHz Receiver</th><th>USB-C Charging</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>SpaceMouse Compact</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
-          <tr><td>SpaceMouse Wireless BT</td><td class="check">✓ (cable)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>SpaceMouse Pro</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
-          <tr><td>SpaceMouse Pro Wireless BT</td><td class="check">✓ (cable)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>SpaceMouse Enterprise</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
-          <tr><td>CadMouse Pro</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
-          <tr><td>CadMouse Pro Wireless</td><td class="check">✓ (cable)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>CadMouse Compact</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
-          <tr><td>CadMouse Compact Wireless</td><td class="check">✓ (cable)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Keyboard Pro</td><td class="check">✓ (cable)</td><td class="check">✓</td><td class="check">Integrated</td><td class="check">✓</td></tr>
-          <tr><td>Numpad Pro</td><td class="cross">—</td><td class="check">✓</td><td class="check">Via KB</td><td class="check">✓</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <!-- Device body -->
+              <rect x="18" y="18" width="724" height="370" rx="22" fill="#0a0e14" stroke="#1e2a3a" stroke-width="2"/>
+              <rect x="18" y="300" width="724" height="88" rx="0" fill="#080b10" stroke="none"/>
+              <rect x="18" y="300" width="724" height="2" fill="#1e2a3a"/>
+              <rect x="18" y="386" width="724" height="2" rx="0" fill="#1e2a3a"/>
+              <text x="382" y="348" text-anchor="middle" fill="#1a2535" font-family="JetBrains Mono" font-size="11" letter-spacing="0.2em">ERGONOMIC HAND REST  —  SOFT COATED PALM SUPPORT</text>
 
-  <!-- ── CadMouse Family ── -->
-  <section class="section" id="cadmouse">
-    <div class="section-header">
-      <div class="section-icon green">🖱️</div>
-      <h2>CadMouse Family</h2>
-    </div>
-    <div class="card-grid">
-      <div class="card" data-search="cadmouse pro wired 7 buttons dpi sensor middle click gesture quickzoom">
-        <h3>CadMouse Pro (Wired)</h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">7 (5 programmable)</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">7,200 DPI optical</span></div>
-        <div class="spec-row"><span class="spec-label">Polling Rate</span><span class="spec-value">1,000 Hz</span></div>
-        <div class="spec-row"><span class="spec-label">Click Lifespan</span><span class="spec-value">50 million clicks</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">USB wired</span></div>
-        <div class="spec-row"><span class="spec-label">Feet</span><span class="spec-value">PTFE low-friction</span></div>
-      </div>
-      <div class="card" data-search="cadmouse pro wireless bluetooth battery 2 months left right handed">
-        <h3>CadMouse Pro Wireless</h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">7 (5 programmable)</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">7,200 DPI optical</span></div>
-        <div class="spec-row"><span class="spec-label">Battery</span><span class="spec-value">Up to 2 months</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">BT LE / 2.4 GHz / USB-C</span></div>
-        <div class="spec-row"><span class="spec-label">Size</span><span class="spec-value">126×74×44 mm, 140g</span></div>
-        <div class="spec-row"><span class="spec-label">Variants</span><span class="spec-value">Right-hand &amp; Left-hand</span></div>
-      </div>
-      <div class="card" data-search="cadmouse compact small portable lightweight 96g">
-        <h3>CadMouse Compact (Wired &amp; Wireless)</h3>
-        <div class="spec-row"><span class="spec-label">Buttons</span><span class="spec-value">7 (5 programmable)</span></div>
-        <div class="spec-row"><span class="spec-label">Sensor</span><span class="spec-value">7,200 DPI optical</span></div>
-        <div class="spec-row"><span class="spec-label">Size</span><span class="spec-value">115×71×41 mm, 96g</span></div>
-        <div class="spec-row"><span class="spec-label">Wireless Battery</span><span class="spec-value">Up to 2 months</span></div>
-      </div>
-    </div>
-    <h3 style="margin-top:1.5rem;margin-bottom:0.75rem;font-size:1rem;">CadMouse Features</h3>
-    <div class="feature-list">
-      <div class="feature-item" data-search="dedicated middle mouse button 60g force"><h4>Dedicated Middle Mouse Button</h4><p>Separate from scroll wheel. ~60g less force than scroll wheel click. Critical for CAD orbit/pan/zoom.</p></div>
-      <div class="feature-item" data-search="smart scroll wheel inertia free-spinning speed"><h4>Smart Scroll Wheel 2</h4><p>Adjustable scrolling speed with inertia. Free-spinning mode for fast scrolling through long documents.</p></div>
-      <div class="feature-item" data-search="gesture button radial menu behind scroll"><h4>Gesture Button</h4><p>Behind scroll wheel. Opens app/environment-specific radial menu for gesture-based commands.</p></div>
-      <div class="feature-item" data-search="quickzoom thumb side button zoom cursor"><h4>QuickZoom (Thumb Buttons)</h4><p>Press to zoom to cursor location. Hold for continuous zoom. Available on both side buttons.</p></div>
-    </div>
-  </section>
+              <!-- Section labels -->
+              <text x="102" y="36" text-anchor="middle" fill="#28384e" font-family="JetBrains Mono" font-size="8" letter-spacing=".12em">MODIFIERS</text>
+              <text x="248" y="36" text-anchor="middle" fill="#28384e" font-family="JetBrains Mono" font-size="8" letter-spacing=".12em">6DoF CAP</text>
+              <text x="560" y="36" text-anchor="middle" fill="#28384e" font-family="JetBrains Mono" font-size="8" letter-spacing=".12em">12x FUNCTION KEYS  +  LCD</text>
 
-  <!-- ── Keyboard Pro ── -->
-  <section class="section" id="keyboard">
-    <div class="section-header">
-      <div class="section-icon orange">⌨️</div>
-      <h2>Keyboard Pro &amp; Numpad Pro</h2>
-    </div>
-    <div class="card-grid">
-      <div class="card" data-search="keyboard pro 12 programmable keys osd numpad detachable concave ergonomic">
-        <h3>Keyboard Pro with Numpad</h3>
-        <div class="spec-row"><span class="spec-label">3Dconnexion Keys</span><span class="spec-value">12 programmable</span></div>
-        <div class="spec-row"><span class="spec-label">Auto Assignment</span><span class="spec-value">App-specific commands</span></div>
-        <div class="spec-row"><span class="spec-label">OSD</span><span class="spec-value">Shows current key assignments</span></div>
-        <div class="spec-row"><span class="spec-label">Numpad</span><span class="spec-value">Detachable, wireless</span></div>
-        <div class="spec-row"><span class="spec-label">Keycaps</span><span class="spec-value">Concave ergonomic, matte-coated</span></div>
-        <div class="spec-row"><span class="spec-label">Design</span><span class="spec-value">Compact width for mouse positioning</span></div>
-      </div>
-      <div class="card" data-search="numpad pro 9 keys 4 3dconnexion bluetooth 6 months battery rechargeable">
-        <h3>Numpad Pro</h3>
-        <div class="spec-row"><span class="spec-label">Keys</span><span class="spec-value">9 programmable (4 are 3Dconnexion)</span></div>
-        <div class="spec-row"><span class="spec-label">Connection</span><span class="spec-value">Keyboard receiver or Bluetooth</span></div>
-        <div class="spec-row"><span class="spec-label">Battery</span><span class="spec-value">6+ months, USB rechargeable</span></div>
-      </div>
-    </div>
-  </section>
+              <!-- Modifier keys (2 cols x 4 rows) -->
+              <g class="dev-btn" id="btn-esc" onclick="selectBtn('esc')"><rect x="35" y="55" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="63" y="73" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">ESC</text></g>
+              <g class="dev-btn" id="btn-ctrl" onclick="selectBtn('ctrl')"><rect x="97" y="55" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="125" y="73" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">CTRL</text></g>
+              <g class="dev-btn" id="btn-alt" onclick="selectBtn('alt')"><rect x="35" y="90" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="63" y="108" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">ALT</text></g>
+              <g class="dev-btn" id="btn-shift" onclick="selectBtn('shift')"><rect x="97" y="90" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="125" y="108" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">SHIFT</text></g>
+              <g class="dev-btn" id="btn-enter" onclick="selectBtn('enter')"><rect x="35" y="125" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="63" y="143" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">ENTER</text></g>
+              <g class="dev-btn" id="btn-del" onclick="selectBtn('del')"><rect x="97" y="125" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="125" y="143" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">DEL</text></g>
+              <g class="dev-btn" id="btn-space" onclick="selectBtn('space')"><rect x="35" y="160" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="63" y="178" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">SPACE</text></g>
+              <g class="dev-btn" id="btn-tab" onclick="selectBtn('tab')"><rect x="97" y="160" width="56" height="28" rx="5" fill="#131822" stroke="#2e4060" stroke-width="1.2"/><text x="125" y="178" text-anchor="middle" fill="#8aa0b8" font-family="JetBrains Mono" font-size="9" font-weight="600">TAB</text></g>
 
-  <!-- ── LED Status ── -->
-  <section class="section" id="led">
-    <div class="section-header">
-      <div class="section-icon red">💡</div>
-      <h2>LED &amp; Display Status Indicators</h2>
-    </div>
-    <div class="card-grid">
-      <div class="card" data-search="wireless led green pulsing charging solid red battery blue pairing">
-        <h3>Wireless Device LEDs</h3>
-        <ul>
-          <li><strong style="color:#22c55e">Green pulsing:</strong> Charging</li>
-          <li><strong style="color:#22c55e">Solid green:</strong> Fully charged</li>
-          <li><strong style="color:#ef4444">Red:</strong> Below 10% battery</li>
-          <li><strong style="color:#3b82f6">Blue (brief):</strong> Confirms pairing on power-on (~4 sec)</li>
-        </ul>
-      </div>
-      <div class="card" data-search="enterprise lcd display function keys icons context-aware auto-switch application environment">
-        <h3>Enterprise LCD Display</h3>
-        <ul>
-          <li>High-resolution display above 12 function keys</li>
-          <li>Shows actual application toolbar icons</li>
-          <li>Auto-switches when changing applications</li>
-          <li>Context-sensitive within apps (Part / Assembly / Drawing modes)</li>
-          <li>Customizable per application through 3DxWare</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+              <!-- 6DoF controller cap -->
+              <g class="dev-btn" id="btn-cap" onclick="selectBtn('cap')">
+                <circle cx="248" cy="145" r="68" fill="#0f1520" stroke="#22d3ee" stroke-width="1.5" filter="url(#glow)"/>
+                <circle cx="248" cy="145" r="50" fill="#131d2a" stroke="#1e3048" stroke-width="1"/>
+                <circle cx="248" cy="145" r="32" fill="#1a2840" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+                <circle cx="248" cy="145" r="6" fill="#22d3ee" opacity=".4"/>
+                <line x1="248" y1="120" x2="248" y2="108" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ah)"/>
+                <line x1="248" y1="170" x2="248" y2="182" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ahd)"/>
+                <line x1="223" y1="145" x2="211" y2="145" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ahl)"/>
+                <line x1="273" y1="145" x2="285" y2="145" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ahr)"/>
+                <text x="248" y="149" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="9" font-weight="700">6DoF</text>
+                <text x="248" y="228" text-anchor="middle" fill="#3d5068" font-family="JetBrains Mono" font-size="8">CONTROLLER CAP</text>
+              </g>
 
-  <!-- ── Supported Applications ── -->
-  <section class="section" id="apps">
-    <div class="section-header">
-      <div class="section-icon purple">📦</div>
-      <h2>Supported Applications (300+)</h2>
-    </div>
-    <div class="app-category" data-search="engineering manufacturing cad cam solidworks inventor fusion autocad nx creo catia solid edge">
-      <h3>Engineering &amp; Manufacturing (CAD/CAM)</h3>
-      <div class="tag-cloud">
-        <span class="tag">SOLIDWORKS</span><span class="tag">Autodesk Inventor</span><span class="tag">Autodesk Fusion</span><span class="tag">AutoCAD</span><span class="tag">Siemens NX</span><span class="tag">PTC Creo Parametric</span><span class="tag">CATIA V5/V6</span><span class="tag">Solid Edge</span><span class="tag">T-FLEX CAD</span><span class="tag">FreeCAD</span><span class="tag">GstarCAD</span><span class="tag">GO2Cam</span><span class="tag">Deswik.CAD</span><span class="tag">PTC Onshape</span>
-      </div>
-    </div>
-    <div class="app-category" data-search="architecture construction revit sketchup vectorworks archicad">
-      <h3>Architecture &amp; Construction</h3>
-      <div class="tag-cloud">
-        <span class="tag">Autodesk Revit</span><span class="tag">Trimble SketchUp</span><span class="tag">Vectorworks</span><span class="tag">ArchiCAD</span><span class="tag">ARCHLine.XP</span>
-      </div>
-    </div>
-    <div class="app-category" data-search="media entertainment 3ds max maya blender cinema4d houdini rhino zbrush unreal unity d5">
-      <h3>Media &amp; Entertainment</h3>
-      <div class="tag-cloud">
-        <span class="tag">Autodesk 3ds Max</span><span class="tag">Autodesk Maya</span><span class="tag">Blender</span><span class="tag">Maxon Cinema 4D</span><span class="tag">Houdini</span><span class="tag">Rhinoceros</span><span class="tag">Maxon ZBrush</span><span class="tag">Unreal Engine</span><span class="tag">Unity</span><span class="tag">D5 Render</span>
-      </div>
-    </div>
-    <div class="app-category" data-search="geo information google earth arcgis nasa world wind">
-      <h3>Geo Information</h3>
-      <div class="tag-cloud">
-        <span class="tag">Google Earth</span><span class="tag">Esri ArcGIS Pro</span><span class="tag">NASA World Wind</span><span class="tag">Virtual Earth 3D</span>
-      </div>
-    </div>
-    <div class="app-category" data-search="other photoshop office excel powerpoint word second life geomagic medical 3d printing">
-      <h3>Other</h3>
-      <div class="tag-cloud">
-        <span class="tag">Adobe Photoshop</span><span class="tag">Microsoft Excel</span><span class="tag">Microsoft PowerPoint</span><span class="tag">Microsoft Word</span><span class="tag">Geomagic</span><span class="tag">Second Life</span><span class="tag">Medical Imaging</span><span class="tag">3D Printing Tools</span>
-      </div>
-    </div>
-  </section>
+              <!-- LCD display + F-key buttons -->
+              <rect x="388" y="44" width="344" height="122" rx="6" fill="#050810" stroke="#22d3ee" stroke-width="1.2"/>
+              <rect x="392" y="48" width="336" height="114" rx="4" fill="#060c14"/>
+              <rect x="394" y="50" width="78" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="478" y="50" width="78" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="562" y="50" width="78" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="646" y="50" width="80" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/>
+              <rect x="394" y="90" width="78" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="478" y="90" width="78" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="562" y="90" width="78" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="646" y="90" width="80" height="34" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/>
+              <rect x="394" y="130" width="78" height="30" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="478" y="130" width="78" height="30" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="562" y="130" width="78" height="30" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/><rect x="646" y="130" width="80" height="30" rx="3" fill="#0a1520" stroke="#112030" stroke-width="1"/>
+              <text x="433" y="71" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F1</text><text x="517" y="71" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F2</text><text x="601" y="71" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F3</text><text x="686" y="71" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F4</text>
+              <text x="433" y="111" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F5</text><text x="517" y="111" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F6</text><text x="601" y="111" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F7</text><text x="686" y="111" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F8</text>
+              <text x="433" y="149" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F9</text><text x="517" y="149" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F10</text><text x="601" y="149" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F11</text><text x="686" y="149" text-anchor="middle" fill="#2a4060" font-family="JetBrains Mono" font-size="9">F12</text>
+              <text x="560" y="175" text-anchor="middle" fill="#1e3048" font-family="JetBrains Mono" font-size="7.5" letter-spacing=".1em">COLOR LCD — 12-TILE APPLICATION ICON DISPLAY</text>
 
-  <!-- ── Full Comparison ── -->
-  <section class="section" id="comparison">
-    <div class="section-header">
-      <div class="section-icon cyan">📊</div>
-      <h2>Full Model Comparison</h2>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Feature</th><th>Compact</th><th>Wireless</th><th>Pro</th><th>Pro Wireless</th><th>Enterprise</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Total Buttons</td><td>2</td><td>2</td><td>15</td><td>15</td><td>31</td></tr>
-          <tr><td>6DoF Sensor</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Keyboard Modifiers</td><td class="cross">—</td><td class="cross">—</td><td>4</td><td>4</td><td>8</td></tr>
-          <tr><td>QuickView Keys</td><td class="cross">—</td><td class="cross">—</td><td>4</td><td>4</td><td>5 (10 views)</td></tr>
-          <tr><td>CustomView Keys</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td>3</td></tr>
-          <tr><td>LCD Display</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
-          <tr><td>Rotation Toggle</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Fit Button</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Menu Button</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Wireless</td><td class="cross">—</td><td class="check">BT/2.4GHz</td><td class="cross">—</td><td class="check">BT/2.4GHz</td><td class="cross">—</td></tr>
-          <tr><td>Hand Rest</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Radial Menus</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>OSD Support</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+              <g class="dev-btn" id="btn-f1to4" onclick="selectBtn('f1to4')"><rect x="390" y="180" width="344" height="26" rx="4" fill="#111c2a" stroke="#22d3ee" stroke-width="1"/><text x="562" y="197" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="8" letter-spacing=".05em">F1 · F2 · F3 · F4   (click for details)</text></g>
+              <g class="dev-btn" id="btn-f5to8" onclick="selectBtn('f5to8')"><rect x="390" y="212" width="344" height="26" rx="4" fill="#111c2a" stroke="#22d3ee" stroke-width="1"/><text x="562" y="229" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="8" letter-spacing=".05em">F5 · F6 · F7 · F8</text></g>
+              <g class="dev-btn" id="btn-f9to12" onclick="selectBtn('f9to12')"><rect x="390" y="244" width="344" height="26" rx="4" fill="#111c2a" stroke="#22d3ee" stroke-width="1"/><text x="562" y="261" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="8" letter-spacing=".05em">F9 · F10 · F11 · F12</text></g>
 
-  <!-- ── Quick Reference ── -->
-  <section class="section" id="quickref">
-    <div class="section-header">
-      <div class="section-icon red">📋</div>
-      <h2>Quick Reference &amp; Tips</h2>
-    </div>
-    <div class="feature-list">
-      <div class="feature-item" data-search="config file location appdata 3dconnexion 3dxware cfg xml"><h4>Config File Location</h4><p><code>%AppData%\3Dconnexion\3DxWare\Cfg\</code> — XML files for global and per-app settings.</p></div>
-      <div class="feature-item" data-search="deadzone deadband xml global per-app per-axis threshold"><h4>Deadzone Tuning</h4><p>Edit Global.xml or per-app XML to set deadband thresholds per-axis. Useful for worn controllers or precision work.</p></div>
-      <div class="feature-item" data-search="universal receiver 2.4ghz 5 devices pair bluetooth"><h4>Universal Receiver</h4><p>Single 2.4 GHz receiver pairs with up to 5 3Dconnexion devices simultaneously.</p></div>
-      <div class="feature-item" data-search="export import settings profile backup sharing team"><h4>Export/Import Profiles</h4><p>Back up and share your entire configuration including button maps, speed settings, and profiles.</p></div>
-      <div class="feature-item" data-search="sketch mode auto disable rotation drawing 2d"><h4>Sketch Mode Auto-Detection</h4><p>Rotation automatically disables when entering sketch/drawing mode. Configurable in 3DxWare.</p></div>
-      <div class="feature-item" data-search="dominant mode axis filter single strongest direction"><h4>Dominant Mode</h4><p>Restricts all input to the single strongest axis. Ideal for precise single-direction movements.</p></div>
-    </div>
-  </section>
-</div>
+              <!-- CustomView row -->
+              <text x="248" y="276" text-anchor="middle" fill="#3d5068" font-family="JetBrains Mono" font-size="7.5" letter-spacing=".12em">CUSTOM VIEWS</text>
+              <g class="dev-btn" id="btn-cv1" onclick="selectBtn('cv1')"><rect x="175" y="280" width="46" height="20" rx="4" fill="#151e2a" stroke="#f97316" stroke-width="1.2"/><text x="198" y="294" text-anchor="middle" fill="#f97316" font-family="JetBrains Mono" font-size="8.5" font-weight="600">CV 1</text></g>
+              <g class="dev-btn" id="btn-cv2" onclick="selectBtn('cv2')"><rect x="225" y="280" width="46" height="20" rx="4" fill="#151e2a" stroke="#f97316" stroke-width="1.2"/><text x="248" y="294" text-anchor="middle" fill="#f97316" font-family="JetBrains Mono" font-size="8.5" font-weight="600">CV 2</text></g>
+              <g class="dev-btn" id="btn-cv3" onclick="selectBtn('cv3')"><rect x="275" y="280" width="46" height="20" rx="4" fill="#151e2a" stroke="#f97316" stroke-width="1.2"/><text x="298" y="294" text-anchor="middle" fill="#f97316" font-family="JetBrains Mono" font-size="8.5" font-weight="600">CV 3</text></g>
 
-<footer>
-  <p>3Dconnexion SpaceMouse Reference Guide &mdash; Community reference. Not affiliated with 3Dconnexion.</p>
-  <p style="margin-top:0.35rem;">Built with care. <a href="https://github.com/kissmeh02/3D-Connexxion-SpaceMouse-Reference-Guide">View on GitHub</a></p>
-</footer>
+              <!-- QuickView cluster -->
+              <text x="248" y="312" text-anchor="middle" fill="#3d5068" font-family="JetBrains Mono" font-size="7.5" letter-spacing=".12em">QUICKVIEW</text>
+              <g class="dev-btn" id="btn-qv1" onclick="selectBtn('qv1')"><rect x="225" y="315" width="46" height="20" rx="4" fill="#151e2a" stroke="#8b5cf6" stroke-width="1.2"/><text x="248" y="329" text-anchor="middle" fill="#8b5cf6" font-family="JetBrains Mono" font-size="8" font-weight="600">QV1</text></g>
+              <g class="dev-btn" id="btn-qv2" onclick="selectBtn('qv2')"><rect x="172" y="340" width="46" height="20" rx="4" fill="#151e2a" stroke="#8b5cf6" stroke-width="1.2"/><text x="195" y="354" text-anchor="middle" fill="#8b5cf6" font-family="JetBrains Mono" font-size="8" font-weight="600">QV2</text></g>
+              <g class="dev-btn" id="btn-rot" onclick="selectBtn('rot')"><circle cx="248" cy="350" r="13" fill="#151e2a" stroke="#10b981" stroke-width="1.8"/><circle cx="248" cy="350" r="4" fill="#10b981" opacity=".5"/><text x="248" y="368" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="6.5">ROT.LOCK</text></g>
+              <g class="dev-btn" id="btn-qv3" onclick="selectBtn('qv3')"><rect x="278" y="340" width="46" height="20" rx="4" fill="#151e2a" stroke="#8b5cf6" stroke-width="1.2"/><text x="301" y="354" text-anchor="middle" fill="#8b5cf6" font-family="JetBrains Mono" font-size="8" font-weight="600">QV3</text></g>
+              <g class="dev-btn" id="btn-qv4" onclick="selectBtn('qv4')"><rect x="225" y="365" width="46" height="20" rx="4" fill="#151e2a" stroke="#8b5cf6" stroke-width="1.2"/><text x="248" y="379" text-anchor="middle" fill="#8b5cf6" font-family="JetBrains Mono" font-size="8" font-weight="600">QV4</text></g>
+              <g class="dev-btn" id="btn-qv5" onclick="selectBtn('qv5')"><rect x="225" y="388" width="46" height="18" rx="4" fill="#151e2a" stroke="#8b5cf6" stroke-width="1.2"/><text x="248" y="401" text-anchor="middle" fill="#8b5cf6" font-family="JetBrains Mono" font-size="8" font-weight="600">QV5</text></g>
 
-<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+              <!-- FIT + MENU -->
+              <g class="dev-btn" id="btn-fit" onclick="selectBtn('fit')"><rect x="342" y="315" width="56" height="28" rx="5" fill="#151e2a" stroke="#eab308" stroke-width="1.2"/><text x="370" y="333" text-anchor="middle" fill="#eab308" font-family="JetBrains Mono" font-size="9" font-weight="600">FIT</text></g>
+              <g class="dev-btn" id="btn-menu" onclick="selectBtn('menu')"><rect x="342" y="350" width="56" height="28" rx="5" fill="#151e2a" stroke="#eab308" stroke-width="1.2"/><text x="370" y="368" text-anchor="middle" fill="#eab308" font-family="JetBrains Mono" font-size="9" font-weight="600">MENU</text></g>
+
+              <!-- Legend -->
+              <rect x="20" y="408" width="720" height="1" fill="#1e2a3a"/>
+              <text x="30" y="422" fill="#22d3ee" font-family="JetBrains Mono" font-size="8">&#9632; F-Keys</text>
+              <text x="95" y="422" fill="#7a8fa8" font-family="JetBrains Mono" font-size="8">&#9632; Modifiers</text>
+              <text x="178" y="422" fill="#f97316" font-family="JetBrains Mono" font-size="8">&#9632; CustomView</text>
+              <text x="275" y="422" fill="#8b5cf6" font-family="JetBrains Mono" font-size="8">&#9632; QuickView</text>
+              <text x="358" y="422" fill="#10b981" font-family="JetBrains Mono" font-size="8">&#9632; Rot.Toggle</text>
+              <text x="447" y="422" fill="#eab308" font-family="JetBrains Mono" font-size="8">&#9632; FIT / MENU</text>
+              <text x="543" y="422" fill="#22d3ee" opacity=".5" font-family="JetBrains Mono" font-size="8">&#9632; 6DoF Cap</text>
+              <text x="620" y="422" fill="#3d5068" font-family="JetBrains Mono" font-size="8">Click any button for details</text>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="btn-panel">
+            <div class="panel-title">Button Details</div>
+            <div class="btn-info" id="btn-info">
+              <div style="color:var(--tx3);font-size:12px;padding:8px 0">Click any button on the diagram to see its function, defaults, and optimal assignments.</div>
+            </div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--tx3);margin-bottom:8px;letter-spacing:.12em;text-transform:uppercase">Optimal Profile for App:</div>
+            <div class="app-picker">
+              <div class="app-pick-btn active" onclick="setAppProfile('solidworks',this)">&#128295; SOLIDWORKS</div>
+              <div class="app-pick-btn" onclick="setAppProfile('inventor',this)">&#9881; Inventor</div>
+              <div class="app-pick-btn" onclick="setAppProfile('fusion',this)">&#128297; Fusion</div>
+              <div class="app-pick-btn" onclick="setAppProfile('autocad',this)">&#128208; AutoCAD</div>
+              <div class="app-pick-btn" onclick="setAppProfile('blender',this)">&#129376; Blender</div>
+              <div class="app-pick-btn" onclick="setAppProfile('maya',this)">&#127916; Maya</div>
+              <div class="app-pick-btn" onclick="setAppProfile('cinema4d',this)">&#127902; Cinema 4D</div>
+              <div class="app-pick-btn" onclick="setAppProfile('unreal',this)">&#127918; Unreal</div>
+            </div>
+            <div id="profile-display" style="background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-size:11px;color:var(--tx2);line-height:1.7">
+              Select an app above to see the recommended button assignments for the currently selected button.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 6DOF PAGE ═══ -->
+    <div class="page" id="pg-dof">
+      <div class="sec-label">6 DEGREES OF FREEDOM REFERENCE</div>
+      <div style="background:var(--cdim);border:1px solid rgba(34,211,238,.2);border-left:3px solid var(--c);padding:12px 16px;border-radius:var(--r);margin-bottom:18px;font-size:13px;color:var(--tx2)">
+        <strong style="color:var(--c)">Object Mode</strong> (default CAD): Cap movements mirror the model &mdash; push cap right, model moves right. &nbsp;|&nbsp; <strong style="color:var(--c)">Camera Mode</strong> (game engines): You're the camera moving through the scene.
+      </div>
+      <div class="dof-grid">
+        <div class="dof-card x"><div class="dof-label">X</div><div class="dof-action">Pan Left / Right</div><div class="dof-motion">&larr; Push/Pull Sideways &rarr;</div><div class="dof-desc">Slide cap left or right, parallel to desk. Horizontally translates the model or camera.</div></div>
+        <div class="dof-card y"><div class="dof-label">Y</div><div class="dof-action">Pan Up / Down</div><div class="dof-motion">&uarr; Lift / Press Down &darr;</div><div class="dof-desc">Lift or press cap vertically. Translates model or camera up or down in the viewport.</div></div>
+        <div class="dof-card z"><div class="dof-label">Z</div><div class="dof-action">Zoom In / Out</div><div class="dof-motion">&#8857; Push Forward / Pull Back</div><div class="dof-desc">Push cap away from you to zoom in (forward/backward parallel to desk). Or lift/press in Up/Down zoom mode &mdash; set in Advanced Settings.</div></div>
+        <div class="dof-card rx"><div class="dof-label">Rx</div><div class="dof-action">Pitch &mdash; Tilt Up/Down</div><div class="dof-motion">&#8634; Tilt Cap Front/Back</div><div class="dof-desc">Tilt cap toward or away from you to rotate the model around the horizontal X axis (pitch).</div></div>
+        <div class="dof-card ry"><div class="dof-label">Ry</div><div class="dof-action">Yaw &mdash; Spin Left/Right</div><div class="dof-motion">&#8635; Twist CW / CCW</div><div class="dof-desc">Twist cap clockwise or counter-clockwise to spin model around vertical Y axis (yaw/turntable).</div></div>
+        <div class="dof-card rz"><div class="dof-label">Rz</div><div class="dof-action">Roll &mdash; Side Tilt</div><div class="dof-motion">&#8634; Rock Cap Left/Right</div><div class="dof-desc">Rock cap sideways (tilt left/right) to roll model around depth Z axis. Often disabled in CAD via Lock Horizon.</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div style="background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px"><div style="font-family:var(--mono);font-size:10px;color:var(--c);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Dominant Mode</div><div style="font-size:12px;color:var(--tx2);line-height:1.6">Restricts movement to a single axis at a time. Enable in 3DxWare Advanced Settings. Best for precise constraint work in sketches and assemblies.</div></div>
+        <div style="background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px"><div style="font-family:var(--mono);font-size:10px;color:var(--gr);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Rotation Toggle</div><div style="font-size:12px;color:var(--tx2);line-height:1.6">One button press locks ALL rotation axes (Rx, Ry, Rz). Only X, Y, Z translation remains. Status LED confirms. Ideal for 2D sketch mode.</div></div>
+        <div style="background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px"><div style="font-family:var(--mono);font-size:10px;color:var(--ye);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Speed Per Axis</div><div style="font-size:12px;color:var(--tx2);line-height:1.6">Each axis has an independent speed slider in 3DxWare. Recommended: Set rotation axes 20&ndash;30% slower than translation for precision control.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ APP PAGES ═══ -->
+    <!-- App pages are loaded from a separate partial for maintainability -->
+    <!-- For now they are inline — extract to JS-loaded partials when the app grows -->
+
+    <!-- SOLIDWORKS -->
+    <div class="page" id="pg-solidworks">
+      <div class="app-hero"><div class="app-hero-icon">&#128295;</div><div><div class="app-hero-title">SOLIDWORKS</div><div style="color:var(--tx2);font-size:12px">Dassault Syst&egrave;mes &middot; Full Native Integration</div><div class="app-hero-meta"><span class="meta-tag tag-cad">CAD</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Environment Aware &#10003;</span><span class="meta-tag tag-good">Macros &#10003;</span><span class="meta-tag tag-good">Radial Menus &#10003;</span></div><div class="app-hero-desc">Best-in-class integration. LCD shows native SOLIDWORKS icons. Button assignments automatically switch between Part, Assembly, Drawing and Simulation environments. Supports radial menus and full macro recording.</div><div class="compat-bar"><span style="font-size:11px;color:var(--tx3)">Plugin:</span><span class="compat-chip tag-good">3DxWare 10.8.0+ required</span><span class="compat-chip tag-warn">SW 2025: reinstall 3DxWare add-in if buttons disappear</span></div></div></div>
+      <div class="caveat">&#9888; <div><strong>SOLIDWORKS 2025 note:</strong> After updating SW, open 3DxWare Settings, click Buttons, select SOLIDWORKS in top-left. If no SW category appears, click the command field and type any letter &mdash; the SW category will then populate. Reinstalling 3DxWare also resolves this.</div></div>
+      <div style="margin-bottom:16px">
+        <div class="env-tabs" id="sw-env-tabs">
+          <div class="env-tab active" onclick="setEnv('sw','part',this)">PART</div>
+          <div class="env-tab" onclick="setEnv('sw','assy',this)">ASSEMBLY</div>
+          <div class="env-tab" onclick="setEnv('sw','draw',this)">DRAWING</div>
+        </div>
+        <div class="env-content active" id="sw-part"><div class="app-content" style="margin-top:14px"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Part Mode</div><table class="btn-map-table"><tr><td>F1</td><td>Sketch</td><td>Start/exit sketch on selected face</td></tr><tr><td>F2</td><td>Extrude Boss</td><td>Most common feature &mdash; immediate access</td></tr><tr><td>F3</td><td>Extrude Cut</td><td>Second most common feature</td></tr><tr><td>F4</td><td>Fillet</td><td>Quick edge rounding</td></tr><tr><td>F5</td><td>Chamfer</td><td>Edge chamfer tool</td></tr><tr><td>F6</td><td>Measure</td><td>Measurement tool &mdash; constant use</td></tr><tr><td>F7</td><td>Rebuild</td><td>Ctrl+B &mdash; force model rebuild</td></tr><tr><td>F8</td><td>Save</td><td>Ctrl+S macro &mdash; essential habit</td></tr><tr><td>F9</td><td>Section View</td><td>Toggle section analysis</td></tr><tr><td>F10</td><td>Hide/Show</td><td>Toggle body/component visibility</td></tr><tr><td>F11</td><td>Rotate View</td><td>Rotate view 90&deg; increment</td></tr><tr><td>F12</td><td>Zoom Window</td><td>Box zoom into area</td></tr></table></div><div><div class="setup-card" style="margin-bottom:14px"><div class="setup-card-header orange">&#127919; Navigation Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">Rotation</span><span class="setting-val on">Enabled</span></div><div class="setting-row"><span class="setting-key">Pan/Zoom</span><span class="setting-val on">Enabled</span></div><div class="setting-row"><span class="setting-key">Dominant Axis</span><span class="setting-val off">Off</span></div><div class="setting-row"><span class="setting-key">Zoom Mode</span><span class="setting-val">Forward/Backward</span></div><div class="setting-row"><span class="setting-key">Rotation Speed</span><span class="setting-val warn">65% (slower)</span></div></div></div><div class="setup-card"><div class="setup-card-header green">&#128161; Pro Tips &mdash; Part</div><div style="padding:12px 14px;font-size:12px;color:var(--tx2);line-height:1.8">&bull; <strong style="color:var(--tx)">Sketch mode:</strong> Press Rotation Toggle &rarr; locks rotation, free to pan/zoom sketch plane without accidentally tumbling model<br>&bull; <strong style="color:var(--tx)">CV keys:</strong> Save ISO, Front, and Right views as CV1/CV2/CV3 for QC inspection angles<br>&bull; <strong style="color:var(--tx)">Macro tip:</strong> Record Rebuild &rarr; Save as one macro on F8 for zero-effort save discipline<br>&bull; <strong style="color:var(--tx)">Radial menu:</strong> Configure a radial menu for Mate types to access during assembly work</div></div></div></div></div>
+        <div class="env-content" id="sw-assy"><div class="app-content" style="margin-top:14px"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Assembly Mode</div><table class="btn-map-table"><tr><td>F1</td><td>Insert Component</td><td>Add new part to assembly</td></tr><tr><td>F2</td><td>Mate</td><td>Most-used assembly command</td></tr><tr><td>F3</td><td>Smart Mate</td><td>Drag-to-mate shortcut</td></tr><tr><td>F4</td><td>Move Component</td><td>Free-move without mating</td></tr><tr><td>F5</td><td>Exploded View</td><td>Toggle explode/collapse</td></tr><tr><td>F6</td><td>Measure</td><td>Measure distances between parts</td></tr><tr><td>F7</td><td>Hide Component</td><td>Toggle visibility for complex assy</td></tr><tr><td>F8</td><td>Rebuild</td><td>Full assembly rebuild</td></tr><tr><td>F9</td><td>Collision Detection</td><td>Check interference during motion</td></tr><tr><td>F10</td><td>Section View</td><td>Cross-section analysis</td></tr><tr><td>F11</td><td>Zoom to Selection</td><td>Focus on selected component</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S macro</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Assembly Nav Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">Dominant Axis</span><span class="setting-val on">ON &mdash; prevents accidental rotation during mate</span></div><div class="setting-row"><span class="setting-key">Rotation Speed</span><span class="setting-val warn">50% (extra slow for precision)</span></div><div class="setting-row"><span class="setting-key">Independent Parts</span><span class="setting-val on">Enabled (move sub-parts)</span></div></div></div></div></div>
+        <div class="env-content" id="sw-draw"><div class="app-content" style="margin-top:14px"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Drawing Mode</div><table class="btn-map-table"><tr><td>F1</td><td>Model View</td><td>Insert new model view</td></tr><tr><td>F2</td><td>Smart Dimension</td><td>Add dimension annotation</td></tr><tr><td>F3</td><td>Note</td><td>Add text note</td></tr><tr><td>F4</td><td>Centerline</td><td>Draw centerline/center mark</td></tr><tr><td>F5</td><td>Section View</td><td>Create section cut view</td></tr><tr><td>F6</td><td>Detail View</td><td>Magnified detail callout</td></tr><tr><td>F7</td><td>Auto Balloon</td><td>BOM balloon annotation</td></tr><tr><td>F8</td><td>Sheet Properties</td><td>Drawing sheet settings</td></tr><tr><td>F9</td><td>Print Preview</td><td>Check drawing before print</td></tr><tr><td>F10</td><td>Zoom to Sheet</td><td>Fit entire sheet to view</td></tr><tr><td>F11</td><td>Zoom to Selection</td><td>Zoom to selected view</td></tr><tr><td>F12</td><td>Save as PDF</td><td>Export macro &mdash; Ctrl+Shift+S PDF</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Drawing Nav Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val">Object Mode (2D pan)</span></div><div class="setting-row"><span class="setting-key">Rotation</span><span class="setting-val off">Disabled &mdash; 2D sheet</span></div><div class="setting-row"><span class="setting-key">Pan/Zoom</span><span class="setting-val on">Enabled</span></div><div class="setting-row"><span class="setting-key">Zoom Mode</span><span class="setting-val">Up/Down preferred for sheet</span></div></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- INVENTOR -->
+    <div class="page" id="pg-inventor"><div class="app-hero"><div class="app-hero-icon">&#9881;</div><div><div class="app-hero-title">Autodesk Inventor</div><div style="color:var(--tx2);font-size:12px">Autodesk &middot; Full Native Integration via 3DxInventor add-in</div><div class="app-hero-meta"><span class="meta-tag tag-cad">CAD</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Environment Aware &#10003;</span><span class="meta-tag tag-good">Macros &#10003;</span></div><div class="app-hero-desc">Requires 3DxInventor add-in installed and enabled. Go to Environments &rarr; Add-Ins &rarr; Applications and check for 3DxInventor. Button assignments switch between Part, Assembly, and Drawing environments.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Part</div><table class="btn-map-table"><tr><td>F1</td><td>2D Sketch</td><td>Start sketch on selected face</td></tr><tr><td>F2</td><td>Extrude</td><td>Create extrusion feature</td></tr><tr><td>F3</td><td>Revolve</td><td>Revolution feature</td></tr><tr><td>F4</td><td>Hole</td><td>Hole wizard tool</td></tr><tr><td>F5</td><td>Fillet</td><td>Round edges</td></tr><tr><td>F6</td><td>Shell</td><td>Shell solid body</td></tr><tr><td>F7</td><td>Measure</td><td>Distance / angle measurement</td></tr><tr><td>F8</td><td>iProperties</td><td>File properties dialog</td></tr><tr><td>F9</td><td>Section</td><td>Section analysis view</td></tr><tr><td>F10</td><td>Home View</td><td>Return to home/iso view</td></tr><tr><td>F11</td><td>Update</td><td>Rebuild/update model</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S macro</td></tr></table></div><div><div class="setup-card" style="margin-bottom:14px"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">Rotation Speed</span><span class="setting-val warn">65%</span></div><div class="setting-row"><span class="setting-key">Zoom Mode</span><span class="setting-val">Forward/Backward</span></div><div class="setting-row"><span class="setting-key">Add-in check</span><span class="setting-val on">3DxInventor must be loaded</span></div></div></div><div class="tip-box">&#128161; <strong>Tip:</strong> In Inventor, run as the same user level as 3DxWare or button mapping will be blocked &mdash; both must be Admin or both standard user.</div></div></div></div>
+
+    <!-- AUTOCAD -->
+    <div class="page" id="pg-autocad"><div class="app-hero"><div class="app-hero-icon">&#128208;</div><div><div class="app-hero-title">AutoCAD</div><div style="color:var(--tx2);font-size:12px">Autodesk &middot; Full LCD Icon Support</div><div class="app-hero-meta"><span class="meta-tag tag-cad">CAD</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-warn">2D: Rotation off</span></div><div class="app-hero-desc">Works in both 2D drafting and 3D modeling modes. For 2D work, disable rotation axes &mdash; only pan and zoom are useful. For 3D modeling, enable full 6DoF.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; 3D Mode</div><table class="btn-map-table"><tr><td>F1</td><td>Line</td><td>Draw line command</td></tr><tr><td>F2</td><td>Polyline</td><td>Polyline command</td></tr><tr><td>F3</td><td>Circle</td><td>Draw circle</td></tr><tr><td>F4</td><td>Trim</td><td>Trim geometry</td></tr><tr><td>F5</td><td>Extend</td><td>Extend to boundary</td></tr><tr><td>F6</td><td>Offset</td><td>Parallel copy at distance</td></tr><tr><td>F7</td><td>Array</td><td>Create pattern array</td></tr><tr><td>F8</td><td>Extrude</td><td>3D extrusion</td></tr><tr><td>F9</td><td>Union</td><td>Boolean union solids</td></tr><tr><td>F10</td><td>Subtract</td><td>Boolean subtract</td></tr><tr><td>F11</td><td>Zoom Extents</td><td>Fit all to screen</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings per Mode</div><div class="settings-list"><div class="setting-row"><span class="setting-key">2D Drafting &mdash; Rotation</span><span class="setting-val off">DISABLE</span></div><div class="setting-row"><span class="setting-key">3D Modeling &mdash; Rotation</span><span class="setting-val on">Enable</span></div><div class="setting-row"><span class="setting-key">Zoom Mode</span><span class="setting-val">Up/Down preferred for 2D</span></div><div class="setting-row"><span class="setting-key">Dominant Axis</span><span class="setting-val on">ON for 2D alignment work</span></div><div class="setting-row"><span class="setting-key">LCD Icons</span><span class="setting-val on">Full AutoCAD icon support</span></div></div></div></div></div>
+
+    <!-- FUSION 360 -->
+    <div class="page" id="pg-fusion"><div class="app-hero"><div class="app-hero-icon">&#128297;</div><div><div class="app-hero-title">Autodesk Fusion 360</div><div style="color:var(--tx2);font-size:12px">Autodesk &middot; SpaceMouse SDK v4.0 (Windows) / v3.0 (macOS)</div><div class="app-hero-meta"><span class="meta-tag tag-cad">CAD/CAM</span><span class="meta-tag tag-good">Environment Aware &#10003;</span><span class="meta-tag tag-good">Full Command Map &#10003;</span><span class="meta-tag tag-warn">macOS: SDK v3 only</span></div><div class="app-hero-desc">Excellent integration. SDK v4 on Windows supports full command mapping and environment switching (Solid, Sheet Metal, Simulation, CAM tabs each update button assignments automatically). Lock Horizon via Rotation Toggle.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Design</div><table class="btn-map-table"><tr><td>F1</td><td>Sketch</td><td>Create new sketch</td></tr><tr><td>F2</td><td>Extrude</td><td>E &mdash; standard extrude</td></tr><tr><td>F3</td><td>Revolve</td><td>Revolve around axis</td></tr><tr><td>F4</td><td>Fillet</td><td>F &mdash; edge fillet</td></tr><tr><td>F5</td><td>Component</td><td>New component/body</td></tr><tr><td>F6</td><td>Joint</td><td>J &mdash; assembly joint</td></tr><tr><td>F7</td><td>Inspect</td><td>Measure tool</td></tr><tr><td>F8</td><td>Section Analysis</td><td>Section through body</td></tr><tr><td>F9</td><td>Render</td><td>Switch to Render workspace</td></tr><tr><td>F10</td><td>Home View</td><td>Return home camera</td></tr><tr><td>F11</td><td>Undo</td><td>Ctrl+Z macro</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div><div class="setup-card" style="margin-bottom:14px"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">Lock Horizon</span><span class="setting-val on">Use Rotation Toggle</span></div><div class="setting-row"><span class="setting-key">Section Analysis</span><span class="setting-val on">Use Rotation Toggle to lock pan-along-section</span></div><div class="setting-row"><span class="setting-key">Environment Switch</span><span class="setting-val on">Buttons auto-update per workspace tab</span></div></div></div><div class="tip-box">&#128161; <strong>Section tip:</strong> During section analysis, press Rotation Toggle to lock all rotation &mdash; now pan perfectly along the section plane without the model slipping out of alignment.</div></div></div></div>
+
+    <!-- CATIA -->
+    <div class="page" id="pg-catia"><div class="app-hero"><div class="app-hero-icon">&#9992;</div><div><div class="app-hero-title">CATIA V5 / V6</div><div style="color:var(--tx2);font-size:12px">Dassault Syst&egrave;mes &middot; Full Native Integration</div><div class="app-hero-meta"><span class="meta-tag tag-cad">CAD</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Environment Aware &#10003;</span></div><div class="app-hero-desc">Full integration in CATIA V5 and V6. Workbench-specific button assignments across Part Design, Assembly Design, Drafting, Generative Shape Design, and more.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Part Design</div><table class="btn-map-table"><tr><td>F1</td><td>Sketch</td><td>Enter sketcher workbench</td></tr><tr><td>F2</td><td>Pad</td><td>Pad (extrude) feature</td></tr><tr><td>F3</td><td>Pocket</td><td>Pocket (cut) feature</td></tr><tr><td>F4</td><td>Shaft</td><td>Revolve around axis</td></tr><tr><td>F5</td><td>Edge Fillet</td><td>Round edges</td></tr><tr><td>F6</td><td>Draft Angle</td><td>Mold draft application</td></tr><tr><td>F7</td><td>Measure</td><td>Measure between elements</td></tr><tr><td>F8</td><td>Update</td><td>Force model update</td></tr><tr><td>F9</td><td>Hide/Show</td><td>Toggle element visibility</td></tr><tr><td>F10</td><td>Normal View</td><td>Look normal to face</td></tr><tr><td>F11</td><td>Isometric</td><td>Switch to iso view</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">V5 vs V6</span><span class="setting-val">Both fully supported in 3DxWare</span></div><div class="setting-row"><span class="setting-key">Rotation Speed</span><span class="setting-val warn">60% for aerospace assembly work</span></div></div></div></div></div>
+
+    <!-- CREO -->
+    <div class="page" id="pg-creo"><div class="app-hero"><div class="app-hero-icon">&#127981;</div><div><div class="app-hero-title">PTC Creo Parametric</div><div style="color:var(--tx2);font-size:12px">PTC &middot; Full Native Integration</div><div class="app-hero-meta"><span class="meta-tag tag-cad">CAD</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Environment Aware &#10003;</span></div><div class="app-hero-desc">Full integration across Creo Part, Assembly, Drawing, and Sheet Metal modes. LCD shows Creo ribbon icons. Environment switching is automatic.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout</div><table class="btn-map-table"><tr><td>F1</td><td>Extrude</td><td>Core modeling command</td></tr><tr><td>F2</td><td>Round</td><td>Edge rounding</td></tr><tr><td>F3</td><td>Chamfer</td><td>Edge chamfer</td></tr><tr><td>F4</td><td>Draft</td><td>Add draft angle</td></tr><tr><td>F5</td><td>Shell</td><td>Hollow body</td></tr><tr><td>F6</td><td>Analysis</td><td>Geometry analysis</td></tr><tr><td>F7</td><td>Assembly</td><td>Open assembly mode</td></tr><tr><td>F8</td><td>Mate (Constraint)</td><td>Add assembly constraint</td></tr><tr><td>F9</td><td>Regenerate</td><td>Force model regen (Ctrl+G)</td></tr><tr><td>F10</td><td>Refit</td><td>Fit model to window</td></tr><tr><td>F11</td><td>Saved Views</td><td>Access named view list</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">Rotation Speed</span><span class="setting-val warn">65%</span></div><div class="setting-row"><span class="setting-key">Zoom Mode</span><span class="setting-val">Forward/Backward</span></div></div></div></div></div>
+
+    <!-- NX -->
+    <div class="page" id="pg-nx"><div class="app-hero"><div class="app-hero-icon">&#128760;</div><div><div class="app-hero-title">Siemens NX</div><div style="color:var(--tx2);font-size:12px">Siemens Digital Industries &middot; Full Native Integration</div><div class="app-hero-meta"><span class="meta-tag tag-cad">CAD</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Environment Aware &#10003;</span></div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout</div><table class="btn-map-table"><tr><td>F1</td><td>Sketch Task</td><td>Enter sketch task environment</td></tr><tr><td>F2</td><td>Extrude</td><td>Feature extrude</td></tr><tr><td>F3</td><td>Revolve</td><td>Revolution feature</td></tr><tr><td>F4</td><td>Edge Blend</td><td>Radius blend on edges</td></tr><tr><td>F5</td><td>Assembly</td><td>Add assembly component</td></tr><tr><td>F6</td><td>Constraint</td><td>Assembly constraint</td></tr><tr><td>F7</td><td>Section</td><td>View section cut</td></tr><tr><td>F8</td><td>Measure Body</td><td>Mass/volume analysis</td></tr><tr><td>F9</td><td>Update Model</td><td>Force model update</td></tr><tr><td>F10</td><td>Fit All</td><td>Fit to window</td></tr><tr><td>F11</td><td>Named Views</td><td>Access saved views</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">LCD Icons</span><span class="setting-val on">Full NX icon support</span></div></div></div></div></div>
+
+    <!-- BLENDER -->
+    <div class="page" id="pg-blender"><div class="app-hero"><div class="app-hero-icon">&#129376;</div><div><div class="app-hero-title">Blender</div><div style="color:var(--tx2);font-size:12px">Blender Foundation &middot; NDOF Internal Driver</div><div class="app-hero-meta"><span class="meta-tag tag-art">3D ART</span><span class="meta-tag tag-warn">No LCD Icons</span><span class="meta-tag tag-warn">Internal Keymap Only</span><span class="meta-tag tag-good">6DoF Works &#10003;</span></div><div class="app-hero-desc">Blender bypasses 3DxWare entirely &mdash; it reads raw NDOF input. All button mapping must be done inside Blender Preferences &rarr; Input &rarr; NDOF. 3DxWare settings are ignored. LCD will not show Blender icons.</div></div></div><div class="caveat">&#9888; <div><strong>Critical:</strong> Do NOT try to map buttons in 3DxWare for Blender &mdash; they won't register. Configure everything inside Blender Preferences &rarr; Input &rarr; NDOF tab. After changing settings, use File &rarr; Save Preferences.</div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Blender NDOF Button Setup</div><table class="btn-map-table"><tr><td>Btn 1</td><td>NDOF Menu</td><td>Blender's built-in NDOF command menu</td></tr><tr><td>Btn 2</td><td>View All / Fit</td><td>Numpad equivalent &mdash; fit all to view</td></tr><tr><td>Btn 3</td><td>Toggle Persp/Ortho</td><td>Numpad 5 equivalent</td></tr><tr><td>Btn 4</td><td>Front View</td><td>Numpad 1</td></tr><tr><td>Btn 5</td><td>Right View</td><td>Numpad 3</td></tr><tr><td>Btn 6</td><td>Top View</td><td>Numpad 7</td></tr><tr><td>Btn 7</td><td>Numpad 0 (Camera)</td><td>Camera view</td></tr><tr><td>Btn 8</td><td>Frame Selected</td><td>Numpad Period &mdash; zoom to selection</td></tr><tr><td>F-Keys</td><td>Via NDOF Button</td><td>Map to Blender keymaps in Preferences</td></tr><tr><td>Modifiers</td><td>Hardware only</td><td>Ctrl/Shift/Alt hardware keys work natively</td></tr></table></div><div><div class="setup-card" style="margin-bottom:14px"><div class="setup-card-header orange">&#127919; Blender NDOF Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Location</span><span class="setting-val">Edit &rarr; Preferences &rarr; Input &rarr; NDOF</span></div><div class="setting-row"><span class="setting-key">NDOF Sensitivity</span><span class="setting-val warn">Start at 0.4 &mdash; increase gradually</span></div><div class="setting-row"><span class="setting-key">Deadzone</span><span class="setting-val">0.1 recommended</span></div><div class="setting-row"><span class="setting-key">Orbit Mode</span><span class="setting-val on">Turntable preferred</span></div><div class="setting-row"><span class="setting-key">Fly/Walk Mode</span><span class="setting-val">Invert ALL axes for Fly mode</span></div><div class="setting-row"><span class="setting-key">QuickZoom cursor</span><span class="setting-val on">Zoom to Mouse Position ON</span></div></div></div><div class="tip-box">&#128161; <strong>Pie Menu Editor addon:</strong> Install the free "Pie Menu Editor" addon to significantly simplify Blender NDOF button mapping with a visual interface.</div></div></div></div>
+
+    <!-- MAYA -->
+    <div class="page" id="pg-maya"><div class="app-hero"><div class="app-hero-icon">&#127916;</div><div><div class="app-hero-title">Autodesk Maya</div><div style="color:var(--tx2);font-size:12px">Autodesk &middot; Full Native Integration &middot; LCD Icons</div><div class="app-hero-meta"><span class="meta-tag tag-art">3D ART</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Environment Aware &#10003;</span><span class="meta-tag tag-good">Macros &#10003;</span></div><div class="app-hero-desc">Full integration with LCD icon support. Environment-aware buttons differ between Modeling, Rigging, Animation, FX, and Rendering workspaces. Maya 2024+ supported in 3DxWare 10.8.3+.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Modeling</div><table class="btn-map-table"><tr><td>F1</td><td>Select Tool</td><td>Q &mdash; selection mode</td></tr><tr><td>F2</td><td>Move Tool</td><td>W &mdash; translate</td></tr><tr><td>F3</td><td>Rotate Tool</td><td>E &mdash; rotate</td></tr><tr><td>F4</td><td>Scale Tool</td><td>R &mdash; scale</td></tr><tr><td>F5</td><td>Extrude Face</td><td>Mesh &rarr; Extrude</td></tr><tr><td>F6</td><td>Bevel</td><td>Mesh &rarr; Bevel</td></tr><tr><td>F7</td><td>Bridge</td><td>Connect two edge loops</td></tr><tr><td>F8</td><td>Combine</td><td>Merge meshes</td></tr><tr><td>F9</td><td>Vertex Mode</td><td>F9 &mdash; component vertex select</td></tr><tr><td>F10</td><td>Edge Mode</td><td>F10 &mdash; edge select</td></tr><tr><td>F11</td><td>Face Mode</td><td>F11 &mdash; face select</td></tr><tr><td>F12</td><td>Isolate Select</td><td>View only selected objects</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Camera Mode recommended</span></div><div class="setting-row"><span class="setting-key">Dominant Axis</span><span class="setting-val off">Off &mdash; free orbit preferred</span></div><div class="setting-row"><span class="setting-key">Rotation Speed</span><span class="setting-val warn">70% for animation work</span></div><div class="setting-row"><span class="setting-key">Maya Special</span><span class="setting-val">See 3Dconnexion FAQ for Maya-specific options</span></div></div></div></div></div>
+
+    <!-- 3DS MAX -->
+    <div class="page" id="pg-3dsmax"><div class="app-hero"><div class="app-hero-icon">&#127922;</div><div><div class="app-hero-title">Autodesk 3ds Max</div><div style="color:var(--tx2);font-size:12px">Autodesk &middot; Full Native Integration &middot; LCD Icons</div><div class="app-hero-meta"><span class="meta-tag tag-art">3D ART</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Special Options</span></div><div class="app-hero-desc">Full integration. See 3Dconnexion FAQ for 3ds Max-specific navigation options. LCD icons match 3ds Max toolbar icons.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout</div><table class="btn-map-table"><tr><td>F1</td><td>Select</td><td>Q &mdash; main select tool</td></tr><tr><td>F2</td><td>Move</td><td>W &mdash; translate</td></tr><tr><td>F3</td><td>Rotate</td><td>E &mdash; rotate</td></tr><tr><td>F4</td><td>Scale</td><td>R &mdash; uniform scale</td></tr><tr><td>F5</td><td>Editable Poly</td><td>Convert to editable poly</td></tr><tr><td>F6</td><td>Extrude</td><td>Modifier panel extrude</td></tr><tr><td>F7</td><td>Material Editor</td><td>M &mdash; open mat editor</td></tr><tr><td>F8</td><td>Render</td><td>Shift+Q &mdash; quick render</td></tr><tr><td>F9</td><td>Isolate</td><td>Alt+Q &mdash; isolate selection</td></tr><tr><td>F10</td><td>Unhide All</td><td>Show hidden objects</td></tr><tr><td>F11</td><td>Zoom Extents</td><td>Fit all to view</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">Special Options</span><span class="setting-val">Check 3Dconnexion FAQ for 3dsMax-specific</span></div><div class="setting-row"><span class="setting-key">Viewport Navigation</span><span class="setting-val on">Multi-viewport aware</span></div></div></div></div></div>
+
+    <!-- CINEMA 4D -->
+    <div class="page" id="pg-cinema4d"><div class="app-hero"><div class="app-hero-icon">&#127902;</div><div><div class="app-hero-title">Cinema 4D</div><div style="color:var(--tx2);font-size:12px">Maxon &middot; Deep Native Integration &mdash; Maxon &times; 3Dconnexion Partnership</div><div class="app-hero-meta"><span class="meta-tag tag-art">3D ART / MoGraph</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Full C4D Commands &#10003;</span><span class="meta-tag tag-good">Auto Rot. Center &#10003;</span><span class="meta-tag tag-good">Windows + macOS &#10003;</span></div><div class="app-hero-desc">Best-in-class DCC integration. Full partnership between Maxon and 3Dconnexion. Automatic center of rotation, full command mapping, environment awareness across entire C4D suite including Redshift, VFX workflows, MoGraph. Included in 3DxWare driver.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout</div><table class="btn-map-table"><tr><td>F1</td><td>Live Selection</td><td>Primary selection tool</td></tr><tr><td>F2</td><td>Move Tool</td><td>E &mdash; translate axis</td></tr><tr><td>F3</td><td>Rotate Tool</td><td>R &mdash; rotation</td></tr><tr><td>F4</td><td>Scale Tool</td><td>T &mdash; scale</td></tr><tr><td>F5</td><td>Extrude</td><td>Poly extrusion command</td></tr><tr><td>F6</td><td>Knife</td><td>K &mdash; polygon knife cut</td></tr><tr><td>F7</td><td>Loop Cut</td><td>M+L &mdash; loop subdivision</td></tr><tr><td>F8</td><td>Bevel</td><td>M+S &mdash; bevel edges</td></tr><tr><td>F9</td><td>Set Key</td><td>F9 &mdash; set animation keyframe</td></tr><tr><td>F10</td><td>Object Properties</td><td>Open attributes manager</td></tr><tr><td>F11</td><td>Render View</td><td>Interactive render region</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Auto Center of Rotation (built-in)</span></div><div class="setting-row"><span class="setting-key">Camera Mode</span><span class="setting-val on">Available &mdash; great for fly-through</span></div><div class="setting-row"><span class="setting-key">Full Suite</span><span class="setting-val on">Works in C4D, Redshift, Forger</span></div><div class="setting-row"><span class="setting-key">Performance</span><span class="setting-val on">Significantly improved in 2023 integration</span></div></div></div></div></div>
+
+    <!-- ZBRUSH -->
+    <div class="page" id="pg-zbrush"><div class="app-hero"><div class="app-hero-icon">&#128511;</div><div><div class="app-hero-title">ZBrush</div><div style="color:var(--tx2);font-size:12px">Maxon &middot; Supported via 3DxWare</div><div class="app-hero-meta"><span class="meta-tag tag-art">SCULPTING</span><span class="meta-tag tag-warn">No LCD Icons</span><span class="meta-tag tag-good">6DoF Works &#10003;</span><span class="meta-tag tag-good">Button Mapping &#10003;</span></div><div class="app-hero-desc">Excellent for sculpting. The 6DoF cap transforms the sculpting workflow &mdash; navigate while sculpting simultaneously. Default modifier key positions may feel unnatural; customize them to match your hand position muscle memory.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Sculpt</div><table class="btn-map-table"><tr><td>F1</td><td>Draw Mode</td><td>Primary sculpt tool</td></tr><tr><td>F2</td><td>Smooth (S hold)</td><td>Macro: hold Shift equivalent</td></tr><tr><td>F3</td><td>Mask (Ctrl hold)</td><td>Masking mode toggle</td></tr><tr><td>F4</td><td>Inflate</td><td>Inflate brush</td></tr><tr><td>F5</td><td>Clay</td><td>Clay buildup brush</td></tr><tr><td>F6</td><td>Dam Standard</td><td>Primary crease brush</td></tr><tr><td>F7</td><td>Move</td><td>Move brush for large forms</td></tr><tr><td>F8</td><td>Subdivide</td><td>Ctrl+D &mdash; add subdivision level</td></tr><tr><td>F9</td><td>Lower Subdiv</td><td>Shift+D &mdash; down one level</td></tr><tr><td>F10</td><td>Frame</td><td>F &mdash; fit model to canvas</td></tr><tr><td>F11</td><td>Undo</td><td>Ctrl+Z</td></tr><tr><td>F12</td><td>Save Tool</td><td>Ctrl+S</td></tr></table></div><div><div class="setup-card" style="margin-bottom:14px"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Object Mode</span></div><div class="setting-row"><span class="setting-key">Modifier Keys</span><span class="setting-val warn">Remap to match sculpting hand position</span></div><div class="setting-row"><span class="setting-key">Rotation Speed</span><span class="setting-val warn">60% &mdash; slow for precision sculpt</span></div><div class="setting-row"><span class="setting-key">Dominant</span><span class="setting-val off">Off &mdash; free orbit needed for sculpting</span></div></div></div><div class="tip-box">&#128161; <strong>Muscle memory:</strong> Default Ctrl/Alt/Shift positions differ from keyboard positions. Spend 30 min remapping modifier keys to positions your left hand naturally reaches during sculpting.</div></div></div></div>
+
+    <!-- HOUDINI -->
+    <div class="page" id="pg-houdini"><div class="app-hero"><div class="app-hero-icon">&#127744;</div><div><div class="app-hero-title">Houdini</div><div style="color:var(--tx2);font-size:12px">SideFX &middot; Full Native Integration &middot; LCD Icons</div><div class="app-hero-meta"><span class="meta-tag tag-art">VFX / FX</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">Viewport Aware &#10003;</span></div><div class="app-hero-desc">Full integration with LCD icon support. Excellent for VFX viewport navigation &mdash; complex simulations and large scenes benefit greatly from 6DoF navigation. Houdini is listed as an LCD-supported application in 3DxWare.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout</div><table class="btn-map-table"><tr><td>F1</td><td>Select</td><td>S &mdash; select mode</td></tr><tr><td>F2</td><td>Translate</td><td>T &mdash; translate handle</td></tr><tr><td>F3</td><td>Rotate</td><td>R &mdash; rotate handle</td></tr><tr><td>F4</td><td>Scale</td><td>E &mdash; scale handle</td></tr><tr><td>F5</td><td>PolyExtrude</td><td>Core SOP for modeling</td></tr><tr><td>F6</td><td>Group</td><td>Create geometry group</td></tr><tr><td>F7</td><td>Blast</td><td>Delete/blast geometry</td></tr><tr><td>F8</td><td>Merge</td><td>Merge SOP inputs</td></tr><tr><td>F9</td><td>Play/Pause</td><td>Space &mdash; timeline playback</td></tr><tr><td>F10</td><td>Frame All</td><td>A &mdash; frame all in viewport</td></tr><tr><td>F11</td><td>Wireframe</td><td>Toggle wireframe display</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Camera Mode recommended</span></div><div class="setting-row"><span class="setting-key">FX Sims</span><span class="setting-val">Use Camera mode to fly through large sims</span></div></div></div></div></div>
+
+    <!-- RHINO -->
+    <div class="page" id="pg-rhino"><div class="app-hero"><div class="app-hero-icon">&#129430;</div><div><div class="app-hero-title">Rhino 3D</div><div style="color:var(--tx2);font-size:12px">McNeel &middot; 3Dconnexion native driver (internal to Rhino)</div><div class="app-hero-meta"><span class="meta-tag tag-arch">ARCH / ID</span><span class="meta-tag tag-warn">No LCD Icons</span><span class="meta-tag tag-good">6DoF &#10003;</span><span class="meta-tag tag-warn">Lock Horizon critical</span></div><div class="app-hero-desc">Rhino uses the basic 3Dconnexion device driver with navigation implemented inside Rhino itself. Button mapping is done from within Rhino Options. Lock Horizon prevents roll &mdash; essential for architectural workflows where the ground plane must stay stable.</div></div></div><div class="caveat">&#9888; <div><strong>Rhino setup:</strong> In 3DxWare, click "Use Defaults" on Device tab. This maps the Menu button to Application Use so Rhino's SpaceMouse popup menu opens (Lock Horizon, Camera/Helicopter modes). Then in Rhino Options &rarr; 3Dconnexion Buttons, map a button to <strong>!_SpaceMouse Popup_Menu</strong></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Recommended Button Setup</div><table class="btn-map-table"><tr><td>MENU</td><td>SpaceMouse Popup</td><td>Maps to !_SpaceMouse Popup_Menu in Rhino</td></tr><tr><td>F1</td><td>Move</td><td>Move command</td></tr><tr><td>F2</td><td>Copy</td><td>Copy objects</td></tr><tr><td>F3</td><td>Rotate</td><td>Rotate around axis</td></tr><tr><td>F4</td><td>Scale</td><td>Scale objects</td></tr><tr><td>F5</td><td>Trim</td><td>Trim curves/surfaces</td></tr><tr><td>F6</td><td>Join</td><td>Join curves/surfaces</td></tr><tr><td>F7</td><td>ExtrudeCrv</td><td>Extrude curve to surface</td></tr><tr><td>F8</td><td>FilletEdge</td><td>Round edges</td></tr><tr><td>F9</td><td>Render</td><td>Start render</td></tr><tr><td>F10</td><td>Zoom All</td><td>ZoomAll &mdash; fit all viewports</td></tr><tr><td>F11</td><td>4View</td><td>Toggle 4-viewport layout</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div><div class="setup-card" style="margin-bottom:14px"><div class="setup-card-header orange">&#127919; Key Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Lock Horizon</span><span class="setting-val on">ON &mdash; prevents Rz roll (default in Rhino)</span></div><div class="setting-row"><span class="setting-key">Parallel Views</span><span class="setting-val warn">Hold Shift+Ctrl for rotation in Parallel views</span></div><div class="setting-row"><span class="setting-key">Helicopter Mode</span><span class="setting-val">Access via SpaceMouse Popup menu</span></div></div></div><div class="tip-box">&#128161; <strong>Rhino tip:</strong> Helicopter mode (in popup) locks vertical axis &mdash; ideal for walking through architectural models at eye level.</div></div></div></div>
+
+    <!-- SKETCHUP -->
+    <div class="page" id="pg-sketchup"><div class="app-hero"><div class="app-hero-icon">&#127968;</div><div><div class="app-hero-title">SketchUp Pro / Make</div><div style="color:var(--tx2);font-size:12px">Trimble &middot; Full LCD Icon Support</div><div class="app-hero-meta"><span class="meta-tag tag-arch">ARCH</span><span class="meta-tag tag-good">LCD Icons &#10003;</span><span class="meta-tag tag-good">6DoF &#10003;</span></div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout</div><table class="btn-map-table"><tr><td>F1</td><td>Select</td><td>Space &mdash; selection tool</td></tr><tr><td>F2</td><td>Push/Pull</td><td>P &mdash; 3D extrude face</td></tr><tr><td>F3</td><td>Line</td><td>L &mdash; draw line</td></tr><tr><td>F4</td><td>Rectangle</td><td>R &mdash; draw rectangle</td></tr><tr><td>F5</td><td>Move</td><td>M &mdash; move objects</td></tr><tr><td>F6</td><td>Rotate</td><td>Q &mdash; rotate</td></tr><tr><td>F7</td><td>Offset</td><td>F &mdash; offset face</td></tr><tr><td>F8</td><td>Follow Me</td><td>Extrude along path</td></tr><tr><td>F9</td><td>Paint Bucket</td><td>B &mdash; apply materials</td></tr><tr><td>F10</td><td>Zoom Extents</td><td>Shift+Z &mdash; fit all to view</td></tr><tr><td>F11</td><td>Walk</td><td>W &mdash; walk-through mode</td></tr><tr><td>F12</td><td>Save</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Camera Mode for walkthrough</span></div><div class="setting-row"><span class="setting-key">LCD Icons</span><span class="setting-val on">Full SketchUp icon support</span></div><div class="setting-row"><span class="setting-key">Walk Mode</span><span class="setting-val on">Excellent for architectural visualization</span></div></div></div></div></div>
+
+    <!-- UNREAL ENGINE -->
+    <div class="page" id="pg-unreal"><div class="app-hero"><div class="app-hero-icon">&#127918;</div><div><div class="app-hero-title">Unreal Engine 5</div><div style="color:var(--tx2);font-size:12px">Epic Games &middot; Active Integration Development by 3Dconnexion</div><div class="app-hero-meta"><span class="meta-tag tag-game">GAME / REALTIME</span><span class="meta-tag tag-good">6DoF &#10003;</span><span class="meta-tag tag-good">Walk Mode &#10003;</span><span class="meta-tag tag-warn">SDK integration ongoing</span></div><div class="app-hero-desc">Excellent for level design, environment art, and real-time architectural visualization. Walk mode gives a true sense of scale in the editor. Power users report 10&ndash;20% workflow time savings. Camera Mode is preferred for most UE5 use cases.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout &mdash; Level Editor</div><table class="btn-map-table"><tr><td>F1</td><td>Select Mode</td><td>Escape to selection mode</td></tr><tr><td>F2</td><td>Translate</td><td>W &mdash; move gizmo</td></tr><tr><td>F3</td><td>Rotate</td><td>E &mdash; rotate gizmo</td></tr><tr><td>F4</td><td>Scale</td><td>R &mdash; scale gizmo</td></tr><tr><td>F5</td><td>Focus</td><td>F &mdash; frame selected actor</td></tr><tr><td>F6</td><td>Play</td><td>Alt+P &mdash; play in viewport</td></tr><tr><td>F7</td><td>Build All</td><td>Build lights and geometry</td></tr><tr><td>F8</td><td>Blueprint</td><td>Open blueprint editor</td></tr><tr><td>F9</td><td>Show Stats</td><td>Toggle stat displays</td></tr><tr><td>F10</td><td>Wireframe</td><td>Alt+2 &mdash; wireframe view mode</td></tr><tr><td>F11</td><td>Lit</td><td>Alt+4 &mdash; lit view mode</td></tr><tr><td>F12</td><td>Save All</td><td>Ctrl+Shift+S</td></tr></table></div><div><div class="setup-card" style="margin-bottom:14px"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Camera Mode &mdash; you fly through scene</span></div><div class="setting-row"><span class="setting-key">Walk Mode</span><span class="setting-val on">Best for level scale verification</span></div><div class="setting-row"><span class="setting-key">Speed</span><span class="setting-val warn">Raise to 80&ndash;90% &mdash; UE5 scenes are large</span></div><div class="setting-row"><span class="setting-key">Rotation</span><span class="setting-val on">Camera rotation &mdash; full 6DoF</span></div></div></div><div class="tip-box">&#128161; <strong>Walk mode:</strong> Activate Walk mode for level design &mdash; it locks vertical distance from ground so you walk through the level at eye level, giving accurate scale perception that's impossible with traditional viewport navigation.</div></div></div></div>
+
+    <!-- UNITY -->
+    <div class="page" id="pg-unity"><div class="app-hero"><div class="app-hero-icon">&#128377;</div><div><div class="app-hero-title">Unity</div><div style="color:var(--tx2);font-size:12px">Unity Technologies &middot; Supported via 3DxWare</div><div class="app-hero-meta"><span class="meta-tag tag-game">GAME ENGINE</span><span class="meta-tag tag-good">6DoF &#10003;</span><span class="meta-tag tag-warn">Limited deep integration</span></div><div class="app-hero-desc">Works for Scene View navigation. Camera Mode recommended &mdash; you're flying through the scene editor. Full 6DoF navigation significantly improves environment art and level layout workflows.</div></div></div><div class="app-content"><div class="setup-card"><div class="setup-card-header blue">&#9000; Optimal F-Key Layout</div><table class="btn-map-table"><tr><td>F1</td><td>Move Tool</td><td>W &mdash; translate gizmo</td></tr><tr><td>F2</td><td>Rotate Tool</td><td>E &mdash; rotation gizmo</td></tr><tr><td>F3</td><td>Scale Tool</td><td>R &mdash; scale gizmo</td></tr><tr><td>F4</td><td>Frame Selected</td><td>F &mdash; focus on selection</td></tr><tr><td>F5</td><td>Play Mode</td><td>Ctrl+P &mdash; enter play</td></tr><tr><td>F6</td><td>Pause</td><td>Ctrl+Shift+P</td></tr><tr><td>F7</td><td>Maximize</td><td>Shift+Space &mdash; maximize panel</td></tr><tr><td>F8</td><td>Global/Local</td><td>Toggle transform space</td></tr><tr><td>F9</td><td>Inspector</td><td>Ctrl+3 &mdash; focus inspector</td></tr><tr><td>F10</td><td>Scene View</td><td>Ctrl+1 &mdash; focus scene view</td></tr><tr><td>F11</td><td>Console</td><td>Ctrl+Shift+C</td></tr><tr><td>F12</td><td>Save Scene</td><td>Ctrl+S</td></tr></table></div><div class="setup-card"><div class="setup-card-header orange">&#127919; Settings</div><div class="settings-list"><div class="setting-row"><span class="setting-key">Navigation Mode</span><span class="setting-val on">Camera Mode &mdash; Scene View flight</span></div><div class="setting-row"><span class="setting-key">Speed</span><span class="setting-val warn">75% &mdash; adjust per scene scale</span></div></div></div></div></div>
+
+  </div><!-- end #content -->
+
+  <!-- Search Overlay -->
+  <div id="search-overlay">
+    <div class="sr-title" id="sr-title">Search Results</div>
+    <div id="sr-results"></div>
+  </div>
+
+</div><!-- end #main -->
+</div><!-- end #app -->
 
 <!-- Scripts — split by responsibility -->
+<script src="js/navigation.js"></script>
+<script src="js/mapper.js"></script>
 <script src="js/search.js"></script>
-<script src="js/scroll-top.js"></script>
-<script src="js/mobile-nav.js"></script>
-
 </body>
 </html>

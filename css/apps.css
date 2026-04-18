@@ -1,32 +1,94 @@
-/* ── Application Tags ── */
-.app-category {
-  margin-bottom: 1.25rem;
-}
-
-.app-category h3 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--text);
-}
-
-.tag-cloud {
+/* ── App Setup Pages ── */
+.app-hero {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.tag {
-  font-size: 0.78rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  background: var(--surface);
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--s1);
   border: 1px solid var(--border);
-  color: var(--text-muted);
-  transition: all 0.15s;
+  border-radius: var(--r);
+  padding: 20px;
+  margin-bottom: 20px;
 }
 
-.tag:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.app-hero-icon { font-size: 40px; flex-shrink: 0; }
+
+.app-hero-title {
+  font-family: var(--head);
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 4px;
 }
+
+.app-hero-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.meta-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  letter-spacing: .05em;
+}
+
+.app-hero-desc {
+  color: var(--tx2);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 8px;
+  max-width: 600px;
+}
+
+.compat-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.compat-chip {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ── App Content Grid ── */
+.app-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ── Environment Tabs ── */
+.env-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.env-tab {
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  cursor: pointer;
+  color: var(--tx2);
+  border-bottom: 2px solid transparent;
+  transition: all .15s;
+  letter-spacing: .05em;
+}
+
+.env-tab:hover { color: var(--tx); }
+
+.env-tab.active {
+  color: var(--c);
+  border-bottom-color: var(--c);
+}
+
+.env-content { display: none; }
+.env-content.active { display: block; }

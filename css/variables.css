@@ -1,17 +1,32 @@
 /* ── Design Tokens ── */
 :root {
-  --bg: #0f1117;
-  --surface: #1a1d27;
-  --surface-hover: #222532;
-  --border: #2a2d3a;
-  --text: #e4e4e7;
-  --text-muted: #9ca3af;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-glow: rgba(59, 130, 246, 0.15);
-  --green: #22c55e;
-  --orange: #f59e0b;
-  --red: #ef4444;
-  --purple: #a855f7;
-  --cyan: #06b6d4;
+  --bg: #080a0d;
+  --s1: #0d1017;
+  --s2: #131822;
+  --s3: #1a2130;
+  --border: #1e2a3a;
+  --border2: #28384e;
+  --c: #22d3ee;
+  --c2: #0891b2;
+  --cdim: rgba(34, 211, 238, 0.1);
+  --cglow: rgba(34, 211, 238, 0.2);
+  --or: #f97316;
+  --ordim: rgba(249, 115, 22, 0.12);
+  --gr: #10b981;
+  --grdim: rgba(16, 185, 129, 0.1);
+  --ye: #eab308;
+  --yedim: rgba(234, 179, 8, 0.1);
+  --pu: #8b5cf6;
+  --pudim: rgba(139, 92, 246, 0.1);
+  --pi: #ec4899;
+  --pidim: rgba(236, 72, 153, 0.1);
+  --re: #ef4444;
+  --redim: rgba(239, 68, 68, 0.1);
+  --tx: #e2e8f0;
+  --tx2: #7a8fa8;
+  --tx3: #3d5068;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --head: 'Syne', sans-serif;
+  --r: 6px;
 }

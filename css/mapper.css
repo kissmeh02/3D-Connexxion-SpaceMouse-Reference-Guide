@@ -1,0 +1,106 @@
+/* ── Button Mapper Page ── */
+.mapper-wrap {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+}
+
+.device-visual {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+}
+
+.btn-panel {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+}
+
+.panel-title {
+  font-family: var(--head);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Interactive device SVG */
+.device-svg-container {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.dev-btn { cursor: pointer; transition: all .2s; }
+.dev-btn:hover rect,
+.dev-btn:hover circle { filter: brightness(1.4); }
+.dev-btn.selected rect,
+.dev-btn.selected circle { stroke: var(--ye) !important; stroke-width: 2; }
+
+/* Button info panel */
+.btn-info {
+  padding: 12px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  margin-bottom: 10px;
+  min-height: 80px;
+}
+
+.btn-info-name {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c);
+  margin-bottom: 6px;
+}
+
+.btn-info-default {
+  font-size: 12px;
+  color: var(--tx);
+  margin-bottom: 4px;
+}
+
+.btn-info-note {
+  font-size: 11px;
+  color: var(--tx2);
+  line-height: 1.5;
+}
+
+/* App profile picker */
+.app-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.app-pick-btn {
+  padding: 7px 8px;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  background: var(--s2);
+  color: var(--tx2);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all .15s;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-pick-btn:hover {
+  border-color: var(--c);
+  color: var(--tx);
+}
+
+.app-pick-btn.active {
+  background: var(--cdim);
+  color: var(--c);
+  border-color: rgba(34, 211, 238, .3);
+}
