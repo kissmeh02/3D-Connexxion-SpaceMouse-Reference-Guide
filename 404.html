@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | SpaceMouse Reference Guide</title>
+  <link rel="stylesheet" href="/3D-Connexxion-SpaceMouse-Reference-Guide/css/variables.css">
+  <link rel="stylesheet" href="/3D-Connexxion-SpaceMouse-Reference-Guide/css/base.css">
+  <style>
+    .error-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .error-code {
+      font-size: clamp(5rem, 15vw, 10rem);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      opacity: 0.3;
+    }
+
+    .error-message {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .error-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 400px;
+      margin-bottom: 2rem;
+    }
+
+    .error-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s;
+    }
+
+    .error-link:hover { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+  <div class="error-page">
+    <div class="error-code">404</div>
+    <h1 class="error-message">Page not found</h1>
+    <p class="error-desc">The page you're looking for doesn't exist or has been moved. Try heading back to the reference guide.</p>
+    <a href="/3D-Connexxion-SpaceMouse-Reference-Guide/" class="error-link">Back to Reference Guide</a>
+  </div>
+</body>
+</html>

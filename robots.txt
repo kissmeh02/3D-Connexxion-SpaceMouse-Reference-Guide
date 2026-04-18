@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kissmeh02.github.io/3D-Connexxion-SpaceMouse-Reference-Guide/sitemap.xml
